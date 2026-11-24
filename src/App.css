@@ -1,0 +1,20 @@
+.app-shell {
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.app-shell--sidebar-collapsed {
+  grid-template-columns: 72px minmax(0, 1fr);
+}
+
+.app-main {
+  min-width: 0;
+}
+
+@media (max-width: 680px) {
+  .app-shell,
+  .app-shell--sidebar-collapsed {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+}
