@@ -83,11 +83,11 @@ function Sidebar({ collapsed, onToggle }) {
 
         <a className="sidebar__token" href="#token">
           <span className="sidebar__token-mark" aria-hidden="true">
-            1W
+            1N
           </span>
           <span className="sidebar__token-copy">
             <span>
-              1win Token <span className="sidebar__token-symbol">(1WIN)</span>
+              Nexora Token <span className="sidebar__token-symbol">(Nex)</span>
             </span>
             <small>USDT 0.03687274 <span className="sidebar__token-change">-2.43%</span></small>
           </span>
@@ -116,25 +116,13 @@ function Sidebar({ collapsed, onToggle }) {
             ⊞
           </span>
           <span className="sidebar__app-copy">
-            <strong>1win for OS</strong>
+            <strong>Nexora for OS</strong>
             <small>Instant access to the platform with our app</small>
           </span>
           <span className="sidebar__app-arrow" aria-hidden="true">
             ›
           </span>
         </a>
-
-        <div className="sidebar__socials" aria-label="Social links">
-          <a href="#whatsapp" aria-label="WhatsApp">◉</a>
-          <a href="#telegram" aria-label="Telegram">➤</a>
-          <a href="#instagram" aria-label="Instagram">◎</a>
-          <button type="button" aria-label="More social links">⋮</button>
-          <button className="sidebar__language" type="button">
-            <span aria-hidden="true">🇬🇧</span>
-            EN
-            <span aria-hidden="true">⌄</span>
-          </button>
-        </div>
 
         <div className="sidebar__divider sidebar__divider--footer" />
 
