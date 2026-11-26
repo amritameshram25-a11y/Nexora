@@ -1,0 +1,64 @@
+.content-section {
+  margin-top: 32px;
+  scroll-margin-top: 25px;
+}
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 16px;
+}
+.section-heading h2 {
+  font-size: 20px;
+  letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 0;
+}
+.section-icon {
+  font-size: 32px;
+  line-height: 1;
+  color: #a8abb1;
+  font-style: italic;
+  font-weight: 900;
+}
+.section-actions {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.all-button {
+  border: 0;
+  border-radius: 20px;
+  padding: 8px 14px;
+  background: #28282a;
+  color: #eee;
+  font-size: 14px;
+  font-weight: 600;
+  margin-right: 10px;
+}
+.all-button span {
+  padding-left: 10px;
+}
+.carousel-arrow {
+  border: 0;
+  background: #262628;
+  color: #ddd;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  font-size: 26px;
+  line-height: 1;
+}
+.carousel-track {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}

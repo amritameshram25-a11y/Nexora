@@ -1,0 +1,601 @@
+.home-page {
+  max-width: 1800px;
+  margin: auto;
+  padding: 26px 40px 0;
+}
+.promotions {
+  display: grid;
+  grid-template-columns: 2.1fr 1fr;
+  grid-template-rows: 190px 190px;
+  gap: 16px;
+}
+.promo {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 25px;
+  background: #252629;
+  min-width: 0;
+}
+.promo--hero {
+  grid-row: span 2;
+  background: radial-gradient(
+    ellipse at 68% 5%,
+    #a3a5af 0%,
+    #33343a 25%,
+    #1b1b1f 60%
+  );
+}
+.promo-media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.promo-art {
+  position: absolute;
+  inset: 0;
+}
+.promo-copy {
+  position: relative;
+  height: 100%;
+  padding: 42px;
+}
+.promo-copy h1 {
+  font-size: clamp(30px, 2.65vw, 46px);
+  line-height: 1.12;
+  letter-spacing: -1px;
+  white-space: pre-line;
+  max-width: 46%;
+  margin: 0;
+  font-weight: 800;
+}
+.promo-copy h2 {
+  font-size: 14px;
+  margin: 0 0 10px;
+}
+.promo-copy p {
+  font-size: 13px;
+  line-height: 1.25;
+  white-space: pre-line;
+  margin: 0;
+}
+.claim-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #ddd;
+  border-radius: 14px;
+  background: white;
+  color: #151515;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 17px;
+  padding: 16px 25px;
+}
+.promo--hero .claim-button {
+  position: absolute;
+  bottom: 43px;
+  left: 42px;
+}
+.promo--small .promo-copy {
+  padding: 24px 21px;
+}
+.promo--prizes {
+  background: linear-gradient(115deg, #89735a, #bdab92);
+}
+.promo--bonus {
+  background: linear-gradient(130deg, #2b3c4c, #a5b9cb);
+}
+.promo--bonus p {
+  position: absolute;
+  bottom: 22px;
+}
+.promo--bonus p:before {
+  content: "●";
+  color: #e0f1ff;
+  margin-right: 7px;
+}
+.gift-box {
+  position: absolute;
+  right: 5%;
+  bottom: -60px;
+  width: 40%;
+  height: 56%;
+  background: linear-gradient(115deg, #515359, #141416 55%, #040405);
+  transform: rotate(-12deg);
+  box-shadow:
+    inset 2px 2px 1px #a2a3a5,
+    0 30px 50px #0008;
+}
+.gift-box:after {
+  content: "";
+  position: absolute;
+  left: 43%;
+  height: 100%;
+  width: 20%;
+  background: linear-gradient(90deg, #96989e, #e8e8e9, #777a81);
+}
+.gift-lid {
+  position: absolute;
+  right: 6%;
+  top: 2%;
+  width: 42%;
+  height: 22%;
+  background: linear-gradient(120deg, #d5d5d7, #29292d 40%, #050505);
+  transform: rotate(13deg);
+  border-radius: 6px;
+  box-shadow: 0 20px 30px #0006;
+}
+.bonus-number {
+  position: absolute;
+  top: 30%;
+  right: 6%;
+  font-size: clamp(80px, 11vw, 175px);
+  letter-spacing: -10px;
+  line-height: 1;
+  font-weight: 900;
+  transform: rotate(-12deg);
+  color: #dedee1;
+  text-shadow:
+    3px 4px #777981,
+    8px 12px 14px #0009;
+}
+.bonus-number small {
+  font-size: 0.55em;
+  letter-spacing: -4px;
+}
+.coin {
+  position: absolute;
+  background: linear-gradient(120deg, #fff2b9, #ae8530, #f0d681);
+  border: 5px double #d5b75e;
+  color: #a17e26;
+  border-radius: 50%;
+  font-size: 54px;
+  font-weight: 800;
+  line-height: 1;
+  width: 90px;
+  height: 90px;
+  display: grid;
+  place-items: center;
+  transform: rotate(-25deg) scaleY(0.65);
+  box-shadow: 3px 10px #7b5d20;
+}
+.coin--one {
+  right: 4%;
+  bottom: 20%;
+}
+.coin--two {
+  right: 46%;
+  bottom: -25px;
+  transform: rotate(-25deg) scale(1.5, 0.9);
+}
+.prize-ring {
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  border: 30px solid #e5d6ba55;
+  border-radius: 50%;
+  right: -25px;
+  top: -23px;
+}
+.prize-word {
+  position: absolute;
+  right: 28px;
+  top: 29px;
+  font-size: 61px;
+  line-height: 0.85;
+  font-weight: 900;
+  font-style: italic;
+  color: #181818;
+  letter-spacing: -4px;
+  transform: rotate(-8deg);
+}
+.small-gift {
+  position: absolute;
+  right: 15%;
+  top: 3%;
+  font-size: 120px;
+  line-height: 1;
+  color: #edf3f9;
+  text-shadow: 3px 4px 8px #0006;
+}
+.promo--bonus .gift-box {
+  height: 48%;
+  bottom: -10px;
+  width: 34%;
+  transform: rotate(0);
+  right: 12%;
+}
+.event-card {
+  flex: 0 0 328px;
+  min-width: 0;
+  background: #fff;
+  border-radius: 17px;
+  color: #091323;
+  padding: 10px 12px 12px;
+  scroll-snap-align: start;
+}
+.event-heading {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.event-heading > div {
+  min-width: 0;
+}
+.event-heading h3 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  margin: 0;
+  font-weight: 600;
+}
+.event-heading p {
+  font-size: 13px;
+  margin: 2px 0 0;
+  color: #3f526c;
+}
+.league-badge {
+  font-size: 25px;
+  color: #258575;
+}
+.event-status {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #eef0f4;
+  border-radius: 20px;
+  font-size: 12px;
+  gap: 4px;
+  padding: 4px 7px;
+  margin-bottom: 12px;
+}
+.event-status > span {
+  color: #ff0081;
+}
+.event-teams {
+  display: grid;
+  gap: 4px;
+}
+.event-team {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+.team-logo {
+  width: 22px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.team-logo img {
+  object-fit: contain;
+}
+.team-logo > span {
+  background: #f2e6c0;
+  border: 1px solid #bfac72;
+  border-radius: 50%;
+  font-size: 8px;
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  color: #234b49;
+}
+.event-team strong {
+  margin-left: auto;
+  border-radius: 4px;
+  background: #f0f2f4;
+  padding: 2px 3px;
+  font-size: 12px;
+}
+.event-market {
+  font-size: 12px;
+  color: #6c7f98;
+  margin: 14px 0 7px;
+}
+.event-odds {
+  display: flex;
+  gap: 4px;
+}
+.odd {
+  flex: 1;
+  background: #f4f4f6;
+  border-radius: 3px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 8px;
+  font-size: 12px;
+}
+.odd strong {
+  font-size: 14px;
+}
+.events-expanded .carousel-track {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.events-expanded .event-card {
+  flex: 1 1 290px;
+}
+.game-card {
+  flex: 0 0 calc((100% - 32px) / 9);
+  min-width: 145px;
+  scroll-snap-align: start;
+}
+.game-art {
+  position: relative;
+  aspect-ratio: 0.79;
+  border-radius: 12px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 60% 75%, #ffffff50, transparent 60%),
+    var(--game-accent);
+  border: 2px solid #ffffff14;
+  text-align: center;
+}
+.game-provider {
+  display: inline-block;
+  font-size: 10px;
+  padding: 5px 10px;
+  background: #0006;
+  border-radius: 0 0 12px 12px;
+}
+.game-art h3 {
+  position: relative;
+  z-index: 1;
+  font-size: 29px;
+  line-height: 0.95;
+  margin: 10px 3px 0;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  font-weight: 900;
+}
+.game-symbol {
+  display: block;
+  font-size: 100px;
+  line-height: 1.25;
+  text-shadow: 0 10px 15px #0005;
+  transform: rotate(-12deg);
+}
+.game-caption {
+  display: grid;
+  gap: 5px;
+  padding: 12px 3px;
+}
+.game-caption strong {
+  font-size: 14px;
+}
+.game-caption > span {
+  font-size: 10px;
+  color: #86868d;
+}
+.bonus-note {
+  margin-top: 38px;
+  background: linear-gradient(110deg, #22252d, #1b1c20);
+  border: 1px solid #34363e;
+  border-radius: 20px;
+  padding: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.eyebrow {
+  color: #82b5ff;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+.bonus-note h2 {
+  font-size: 26px;
+  margin: 10px 0;
+}
+.bonus-note p {
+  color: #a9acb5;
+  font-size: 14px;
+  margin: 0;
+}
+.bonus-note a {
+  white-space: nowrap;
+  border-radius: 10px;
+  background: #087cff;
+  text-decoration: none;
+  padding: 14px 20px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.home-footer {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 32px 0;
+  color: #87878d;
+}
+.footer-brand {
+  font-weight: 900;
+  font-style: italic;
+  font-size: 22px;
+  text-decoration: none;
+  color: #b6b6bf;
+}
+.home-footer p {
+  font-size: 12px;
+  flex: 1;
+}
+.home-footer > span {
+  border: 1px solid #555;
+  border-radius: 50%;
+  padding: 7px;
+  font-size: 12px;
+}
+.empty-state {
+  padding: 32px;
+  color: #aaa;
+  background: #202023;
+  border-radius: 16px;
+}
+.loading-hero {
+  height: 396px;
+  background: linear-gradient(100deg, #202023, #303036, #202023);
+  border-radius: 25px;
+}
+@media (min-width: 1800px) {
+  .promo-copy h1 {
+    font-size: 46px;
+  }
+}
+@media (max-width: 1100px) {
+  .home-page {
+    padding: 24px;
+  }
+  .promotions {
+    grid-template-rows: 160px 160px;
+    grid-template-columns: 1.8fr 1fr;
+  }
+  .promo-copy {
+    padding: 30px;
+  }
+  .promo-copy h1 {
+    max-width: 60%;
+    font-size: 32px;
+  }
+  .promo--hero .claim-button {
+    bottom: 30px;
+    left: 30px;
+  }
+  .bonus-number {
+    top: 38%;
+    font-size: 100px;
+  }
+  .prize-word {
+    font-size: 48px;
+    right: 20px;
+    top: 50px;
+  }
+  .game-card {
+    flex-basis: 160px;
+  }
+  .promo--small .promo-copy {
+    padding: 20px;
+  }
+}
+@media (max-width: 700px) {
+  .home-page {
+    padding: 16px;
+  }
+  .promotions {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 320px 145px;
+    gap: 10px;
+  }
+  .promo {
+    border-radius: 18px;
+  }
+  .promo--hero {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+  .promo-copy {
+    padding: 25px;
+  }
+  .promo-copy h1 {
+    font-size: 31px;
+    max-width: 65%;
+  }
+  .promo--hero .claim-button {
+    bottom: 25px;
+    left: 25px;
+    padding: 12px 20px;
+    font-size: 15px;
+  }
+  .bonus-number {
+    font-size: 95px;
+    right: 3%;
+    top: 40%;
+  }
+  .gift-box {
+    width: 46%;
+  }
+  .gift-lid {
+    width: 45%;
+    top: 8%;
+  }
+  .coin--two {
+    right: 35%;
+    bottom: -35px;
+  }
+  .promo--small .promo-copy {
+    padding: 16px;
+  }
+  .promo-copy h2 {
+    font-size: 14px;
+  }
+  .promo-copy p {
+    font-size: 12px;
+  }
+  .prize-word {
+    font-size: 37px;
+    right: 12px;
+    top: 65px;
+  }
+  .prize-ring {
+    height: 160px;
+    width: 160px;
+    top: 25px;
+    right: -50px;
+  }
+  .small-gift {
+    font-size: 80px;
+    top: 25%;
+    right: 5%;
+  }
+  .promo--bonus .gift-box {
+    right: 8%;
+    width: 45%;
+  }
+  .promo--bonus p {
+    max-width: 90px;
+    bottom: 16px;
+  }
+  .content-section {
+    margin-top: 26px;
+  }
+  .section-heading h2 {
+    font-size: 18px;
+    gap: 8px;
+  }
+  .section-icon {
+    font-size: 26px;
+  }
+  .event-card {
+    flex-basis: 300px;
+  }
+  .game-card {
+    min-width: 132px;
+    flex-basis: 132px;
+  }
+  .game-art h3 {
+    font-size: 26px;
+  }
+  .bonus-note {
+    padding: 24px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .bonus-note h2 {
+    font-size: 23px;
+  }
+  .home-footer {
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .home-footer p {
+    min-width: 180px;
+  }
+  .home-footer > span {
+    margin-left: auto;
+  }
+}

@@ -1,9 +1,9 @@
 import { useState } from "react";
-import "./Navbar.css";
+import "../../styles/layout/navbar.css";
 
 const links = ["Home", "Casino", "Free money", "Sports"];
 
-function Navbar() {
+function Navbar({ casinoActive = false }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -20,16 +20,32 @@ function Navbar() {
         >
           <div className="navbar__links">
             {links.map((link) => {
-              const isActive = link === "Home";
+              const isActive = link === (casinoActive ? "Casino" : "Home");
 
               return (
                 <a
                   className={`navbar__link${isActive ? " navbar__link--active" : ""}`}
-                  href={`#${link.toLowerCase()}`}
+                  href={
+                    link === "Casino"
+                      ? "#/casino"
+                      : link === "Home"
+                        ? "#home"
+                        : `#${link.toLowerCase().replaceAll(" ", "-")}`
+                  }
                   key={link}
                   aria-current={isActive ? "page" : undefined}
                   onClick={() => setMenuOpen(false)}
                 >
+                  <span className="nav-icon" aria-hidden="true">
+                    {
+                      {
+                        Home: "⌂",
+                        Casino: "✿",
+                        "Free money": "＄",
+                        Sports: "◉",
+                      }[link]
+                    }
+                  </span>
                   {link}
                 </a>
               );
@@ -38,16 +54,24 @@ function Navbar() {
         </nav>
 
         <div className="navbar__actions">
-          <a className="navbar__button navbar__button--login" href="#login">
+          <a
+            className="navbar__button navbar__button--login"
+            href={import.meta.env.VITE_LOGIN_URL || "#account"}
+          >
             Login
           </a>
-          <a className="navbar__button navbar__button--register" href="#register">
+          <a
+            className="navbar__button navbar__button--register"
+            href={import.meta.env.VITE_REGISTER_URL || "#account"}
+          >
             Registration
           </a>
           <button
             className={`navbar__menu-button${menuOpen ? " navbar__menu-button--open" : ""}`}
             type="button"
-            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-label={
+              menuOpen ? "Close navigation menu" : "Open navigation menu"
+            }
             aria-expanded={menuOpen}
             aria-controls="primary-navigation"
             onClick={() => setMenuOpen((isOpen) => !isOpen)}

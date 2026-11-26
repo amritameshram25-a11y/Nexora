@@ -230,3 +230,8 @@
     transition: none;
   }
 }
+/* Reference layout: brand, compact tabs and account actions on a single row. */
+.navbar__inner{width:calc(100% - 80px);grid-template-columns:auto 1fr auto;gap:28px}
+.navbar__nav{justify-self:start}.navbar__links{padding:2px;border:0;border-radius:15px;gap:0;background:#262628}.navbar__link{padding:0 18px;gap:9px;font-weight:700;color:#e3e3e7;min-height:40px}.navbar__link--active{background:#087cff}.navbar__brand-name{font-size:27px;font-weight:900;letter-spacing:-1px;font-style:italic}.navbar__button--register{background:#00b951}.navbar__button{min-height:44px;border-radius:13px}.nav-icon{font-size:21px;line-height:1;color:#a2a8b6}.navbar__link--active .nav-icon{color:#fff}
+@media(max-width:850px){.navbar__inner{width:calc(100% - 48px)}.navbar__nav{right:24px;left:24px}.navbar__links{padding:8px}.navbar__link{justify-content:flex-start}}
+@media(max-width:680px){.navbar__inner{width:calc(100% - 32px)}.navbar__brand-name{font-size:21px}.navbar__button{font-size:12px;padding:0 10px;min-height:38px}.navbar__actions{gap:6px}}

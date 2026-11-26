@@ -1,4 +1,4 @@
-import "./Sidebar.css";
+import "../../styles/layout/sidebar.css";
 
 const mainLinks = [
   { label: "Casino", icon: "⚄", expandable: true },
@@ -22,7 +22,11 @@ function SidebarLink({ item }) {
   return (
     <a
       className={`sidebar__link${item.muted ? " sidebar__link--muted" : ""}`}
-      href={`#${item.label.toLowerCase().replaceAll(" ", "-")}`}
+      href={
+        item.label === "Casino"
+          ? "#/casino"
+          : `#${item.label.toLowerCase().replaceAll(" ", "-")}`
+      }
       title={item.label}
     >
       <span
@@ -89,7 +93,10 @@ function Sidebar({ collapsed, onToggle }) {
             <span>
               Nexora Token <span className="sidebar__token-symbol">(Nex)</span>
             </span>
-            <small>USDT 0.03687274 <span className="sidebar__token-change">-2.43%</span></small>
+            <small>
+              USDT 0.03687274{" "}
+              <span className="sidebar__token-change">-2.43%</span>
+            </small>
           </span>
         </a>
 
@@ -127,7 +134,9 @@ function Sidebar({ collapsed, onToggle }) {
         <div className="sidebar__divider sidebar__divider--footer" />
 
         <a className="sidebar__support" href="#support">
-          <span className="sidebar__support-icon" aria-hidden="true">●</span>
+          <span className="sidebar__support-icon" aria-hidden="true">
+            ●
+          </span>
           <span className="sidebar__support-label">Support</span>
           <strong>24/7</strong>
         </a>

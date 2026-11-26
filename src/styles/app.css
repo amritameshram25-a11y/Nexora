@@ -1,0 +1,67 @@
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+.app-shell {
+  min-height: 100vh;
+}
+.app-main {
+  min-width: 0;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+}
+a {
+  color: inherit;
+}
+button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid #77b9ff;
+  outline-offset: 4px;
+}
+.sidebar-toggle {
+  position: fixed;
+  top: 126px;
+  left: -10px;
+  z-index: 20;
+  border: 0;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  background: #303034;
+  color: #aaa;
+  font-size: 13px;
+  padding-left: 12px;
+}
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: #0009;
+  border: 0;
+  z-index: 29;
+}
+.sidebar-drawer {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 30;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
