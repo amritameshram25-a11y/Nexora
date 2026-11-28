@@ -1,0 +1,43 @@
+.sports{--sports-bg:#e9ebef;--sports-panel:#fff;--sports-muted:#777d86;--sports-text:#181a1f;--sports-green:#78d6a1;max-width:1800px;min-height:calc(100vh - 70px);margin:auto;padding:16px 32px 32px;background:var(--sports-bg);color:var(--sports-text)}
+.sports-tabs,.sports-categories,.sports-section__matches{display:flex;align-items:center;gap:10px;overflow-x:auto;scrollbar-width:none}
+.sports-tabs::-webkit-scrollbar,.sports-categories::-webkit-scrollbar,.sports-section__matches::-webkit-scrollbar{display:none}
+.sports-tabs{min-height:42px;border-bottom:1px solid #dfe1e5}
+.sports-tabs__item,.sports-categories__item{display:flex;align-items:center;border:0;background:transparent;color:#24262b;cursor:pointer}
+.sports-tabs__item{gap:7px;padding:8px 13px;border-radius:20px;font-size:13px;font-weight:650;white-space:nowrap}
+.sports-tabs__item.is-active{background:#fff}
+.sports-tabs__badge{padding:2px 5px;border-radius:10px;background:#ff613e;color:#fff;font-size:9px}
+.sports-search{display:flex;flex:0 0 34px;align-items:center;margin-left:auto;padding:0 8px;border-radius:10px;background:#dfe1e6;transition:flex-basis .16s}
+.sports-search:focus-within{flex-basis:190px}.sports-search input{width:0;min-width:0;border:0;outline:0;background:transparent}.sports-search:focus-within input{width:100%}
+.sports-categories{padding:15px 0 21px}.sports-categories__item{flex:0 0 66px;flex-direction:column;gap:6px;text-align:center}
+.sports-categories__icon{display:grid;width:58px;height:58px;place-items:center;border:3px solid #d1d5dc;border-radius:50%;background:#fff;font-size:28px}
+.sports-categories__item.is-active .sports-categories__icon{border-color:#1687ff}
+.sports-categories__label{font-size:11px;font-weight:600}
+.sports__layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.sports__content,.sports-section{min-width:0}.sports-section{margin-bottom:20px}
+.sports-section__heading,.betslip__heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.sports-section__heading h2{display:flex;gap:8px;margin:0;font-size:17px}
+.sports-section__live-dot,.sports-section__upcoming-icon,.sports-section__esports-icon{display:grid;width:22px;height:22px;place-items:center;border-radius:7px;color:#fff}
+.sports-section__live-dot{background:#fc4b84}.sports-section__upcoming-icon{background:#13b66a}.sports-section__esports-icon{background:#e23bc1}
+.sports-section__actions{display:flex;gap:6px}.sports-section__actions button,.sports-match__odds button{border:0;border-radius:8px;padding:8px;background:#dfe1e6;cursor:pointer}
+.sports-section__actions .sports-section__view{background:#087cff;color:#fff;font-weight:700}
+.sports-match{display:flex;flex:0 0 312px;flex-direction:column;overflow:hidden;border:1px solid #e3e5e9;border-radius:15px;background:#fff}
+.sports-match__meta,.sports-match__teams,.sports-match__status{display:flex;align-items:center;gap:7px;padding:8px 11px}
+.sports-match__meta{min-height:46px;border-bottom:1px solid #eceef1;font-size:12px;font-weight:700}
+.sports-match__league{display:grid;min-width:0;gap:2px}.sports-match__league span,.sports-match__market-label,.betslip__selection span{color:var(--sports-muted);font-size:11px}
+.sports-match__status{min-height:31px}.sports-match__live,.sports-match__upcoming,.sports-match__esports{border:1px solid #eceef1;border-radius:15px;padding:4px 7px;font-size:10px}
+.sports-match__teams{display:grid;gap:6px;font-size:13px}.sports-match__team{display:flex;align-items:center;gap:7px}.sports-match__team-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sports-match__market-label{margin:0 11px 6px}.sports-match__odds{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:0 8px 9px}
+.sports-match__odds button{display:flex;justify-content:space-between;font-size:11px}.sports-match__odds button:hover{background:#dff4e8}
+.sports-section__empty,.sports-empty{padding:20px;border-radius:12px;background:#fff;color:var(--sports-muted);text-align:center}
+.betslip{position:sticky;top:16px;min-height:270px;padding:16px;border-radius:20px;background:#fff}
+.betslip__heading h2{margin:0;font-size:15px}.betslip__selections{display:grid;gap:8px}
+.betslip__selection{position:relative;display:grid;gap:6px;padding:12px;border-radius:8px;background:#f0f1f3;font-size:12px}
+.betslip__remove{position:absolute;top:6px;right:7px;border:0;background:transparent}
+.betslip__empty{display:flex;min-height:169px;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center}
+.betslip__stake{display:grid;gap:7px;margin-top:14px}.betslip__stake input,.betslip__code input{min-width:0;padding:11px;border:0;border-radius:10px;background:#edeef1}
+.betslip__place,.betslip__code button{padding:11px;border:0;border-radius:10px;background:var(--sports-green);color:#fff;font-weight:700}
+.betslip__place{width:100%;margin-top:10px}.betslip__code{display:flex;gap:7px}.betslip__code input{flex:1}
+.betslip__note{margin-top:9px;color:var(--sports-muted);font-size:11px;text-align:center}
+@media(max-width:1050px){.sports{padding-right:20px;padding-left:20px}.sports__layout{grid-template-columns:minmax(0,1fr) 300px;gap:12px}}
+@media(max-width:760px){.sports__layout{display:flex;flex-direction:column}.sports__content,.betslip{width:100%}.betslip{position:static;order:2}.sports-match{flex-basis:min(312px,84vw)}}
+@media(max-width:480px){.sports{padding:12px 12px 24px}.sports-categories{gap:8px;padding-top:12px}.sports-categories__item{flex-basis:60px}.sports-categories__icon{width:52px;height:52px}}
