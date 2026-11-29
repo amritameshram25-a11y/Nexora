@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "../../styles/layout/sidebar.css";
 
 const mainLinks = [
@@ -20,12 +21,14 @@ const moreLinks = [
 
 function SidebarLink({ item }) {
   return (
-    <a
+    <Link
       className={`sidebar__link${item.muted ? " sidebar__link--muted" : ""}`}
-      href={
+      to={
         item.label === "Casino"
-          ? "#/casino"
-          : `#${item.label.toLowerCase().replaceAll(" ", "-")}`
+          ? "/casino"
+          : item.label === "Sports"
+            ? "/sports"
+            : `/#${item.label.toLowerCase().replaceAll(" ", "-")}`
       }
       title={item.label}
     >
@@ -42,7 +45,7 @@ function SidebarLink({ item }) {
           ⌄
         </span>
       )}
-    </a>
+    </Link>
   );
 }
 
@@ -63,7 +66,7 @@ function Sidebar({ collapsed, onToggle }) {
       </button>
 
       <div className="sidebar__scroll">
-        <a className="sidebar__account" href="#login">
+        <Link className="sidebar__account" to="/#login">
           <span className="sidebar__avatar" aria-hidden="true">
             <span />
           </span>
@@ -71,9 +74,9 @@ function Sidebar({ collapsed, onToggle }) {
           <span className="sidebar__account-arrow" aria-hidden="true">
             ›
           </span>
-        </a>
+        </Link>
 
-        <a className="sidebar__offer" href="#free-money">
+        <Link className="sidebar__offer" to="/#free-money">
           <span className="sidebar__offer-copy">
             <strong>Free</strong>
             <strong>money</strong>
@@ -83,9 +86,9 @@ function Sidebar({ collapsed, onToggle }) {
             <span />
             <span />
           </span>
-        </a>
+        </Link>
 
-        <a className="sidebar__token" href="#token">
+        <Link className="sidebar__token" to="/#token">
           <span className="sidebar__token-mark" aria-hidden="true">
             1N
           </span>
@@ -98,7 +101,7 @@ function Sidebar({ collapsed, onToggle }) {
               <span className="sidebar__token-change">-2.43%</span>
             </small>
           </span>
-        </a>
+        </Link>
 
         <div className="sidebar__divider" />
 
@@ -118,7 +121,7 @@ function Sidebar({ collapsed, onToggle }) {
       </div>
 
       <div className="sidebar__footer">
-        <a className="sidebar__app-promo" href="#download">
+        <Link className="sidebar__app-promo" to="/#download">
           <span className="sidebar__app-icon" aria-hidden="true">
             ⊞
           </span>
@@ -129,17 +132,17 @@ function Sidebar({ collapsed, onToggle }) {
           <span className="sidebar__app-arrow" aria-hidden="true">
             ›
           </span>
-        </a>
+        </Link>
 
         <div className="sidebar__divider sidebar__divider--footer" />
 
-        <a className="sidebar__support" href="#support">
+        <Link className="sidebar__support" to="/#support">
           <span className="sidebar__support-icon" aria-hidden="true">
             ●
           </span>
           <span className="sidebar__support-label">Support</span>
           <strong>24/7</strong>
-        </a>
+        </Link>
       </div>
     </aside>
   );

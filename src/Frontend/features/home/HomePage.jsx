@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useState } from "react";
 import Carousel from "../../components/ui/Carousel.jsx";
 import Promotions from "./components/Promotions.jsx";
@@ -72,9 +73,9 @@ export default function HomePage() {
         <a href="#free-money">Explore bonuses</a>
       </section>
       <footer className="home-footer" id="account">
-        <a className="footer-brand" href="#home">
+        <Link className="footer-brand" to="/">
           NEXORA
-        </a>
+        </Link>
         <p>
           {isPreviewData
             ? "Layout preview · Sample events and odds · Account links await backend configuration"

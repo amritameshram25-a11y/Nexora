@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useState } from "react";
 import LobbyBanners from "./components/LobbyBanners.jsx";
 import LobbyFilters from "./components/LobbyFilters.jsx";
@@ -95,7 +96,7 @@ export default function CasinoLobby() {
         </div>
       )}
       <footer className="lobby-footer" id="account">
-        <a href="#home">NEXORA</a>
+        <Link to="/">NEXORA</Link>
         <p>
           {isCasinoPreview
             ? "Lobby preview · Sample games and artwork · Backend connection pending"
