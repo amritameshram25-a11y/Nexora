@@ -1,0 +1,212 @@
+.coin-game .yg-title h1 > span {
+  color: #e9bd64;
+}
+.coin-game .yg-primary {
+  background: linear-gradient(110deg, #cf9634, #e2b15a);
+  border-color: #eccb8c;
+  color: #33230b;
+  box-shadow: 0 7px 20px #d29b3020;
+}
+.coin-stage {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 530px;
+  border: 1px solid #443c33;
+  border-radius: 17px;
+  background:
+    radial-gradient(ellipse at 50% 45%, #51402540, transparent 65%),
+    linear-gradient(145deg, #181b2a, #131626);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  perspective: 1000px;
+}
+.coin-stage-label > span:last-child {
+  color: #c9a970;
+}
+.coin-stage-label {
+  color: #8a806b;
+}
+.coin-halo {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border: 1px solid #cfac6222;
+  top: 23%;
+  border-radius: 50%;
+}
+.coin-halo--two {
+  width: 390px;
+  height: 390px;
+  top: 12%;
+  border-style: dashed;
+  border-color: #cfac6215;
+}
+.coin-object {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  transform-style: preserve-3d;
+  margin-top: 10px;
+  z-index: 1;
+  transition: transform 0.3s;
+}
+.coin-object--tails {
+  transform: rotateY(180deg);
+}
+.coin-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 10px double #f1ca76;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  box-shadow:
+    inset 0 0 0 3px #806027,
+    inset 0 0 20px #6c460b90,
+    0 0 50px #dbaa3618;
+  background: radial-gradient(circle at 30% 20%, #fff0b6, #d4a647 65%, #8b631c);
+  color: #795314;
+  text-shadow: 1px 1px #fff0ad;
+}
+.coin-face > span {
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+.coin-face > strong {
+  font-size: 75px;
+  font-weight: 900;
+  line-height: 1.15;
+  font-style: italic;
+}
+.coin-face > small {
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+.coin-face--tails {
+  transform: rotateY(180deg);
+  background: radial-gradient(circle at 30% 20%, #f8db91, #d2a147 65%, #876224);
+}
+.coin-stage--flipping .coin-object {
+  animation: coin-spin 0.45s linear infinite;
+}
+.coin-shadow {
+  width: 125px;
+  height: 14px;
+  border-radius: 50%;
+  background: #0006;
+  filter: blur(6px);
+  margin: 25px 0 35px;
+}
+.coin-stage-copy {
+  position: relative;
+  text-align: center;
+  z-index: 1;
+  padding: 0 20px;
+}
+.coin-stage-copy > span {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #b29b71;
+}
+.coin-stage-copy h2 {
+  margin: 10px 0;
+  font-size: 28px;
+  letter-spacing: -0.8px;
+}
+.coin-stage-copy p {
+  color: #8c95ad;
+  font-size: 12px;
+}
+.coin-choices {
+  display: flex;
+  gap: 9px;
+  margin-top: 20px;
+}
+.coin-choices button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  flex: 1;
+  border: 1px solid #384058;
+  background: #1b2437;
+  border-radius: 10px;
+  color: #aab5cc;
+  padding: 12px;
+  text-transform: capitalize;
+  font-weight: 700;
+  font-size: 13px;
+}
+.coin-choices button.is-selected {
+  border-color: #c6a566;
+  background: #39301f;
+  color: #f1d39a;
+}
+.coin-choices button > span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #c9a659;
+  border-radius: 50%;
+  font-size: 13px;
+  color: #d8b56b;
+}
+.coin-game .yg-stake {
+  margin-top: 20px;
+}
+@keyframes coin-spin {
+  from {
+    transform: translateY(-15px) rotateY(0);
+  }
+  to {
+    transform: translateY(-15px) rotateY(360deg);
+  }
+}
+@media (max-width: 760px) {
+  .coin-stage {
+    min-height: 390px;
+  }
+  .coin-object {
+    width: 140px;
+    height: 140px;
+    margin-top: 40px;
+  }
+  .coin-face > strong {
+    font-size: 60px;
+  }
+  .coin-face {
+    border-width: 8px;
+  }
+  .coin-halo {
+    width: 210px;
+    height: 210px;
+    top: 13%;
+  }
+  .coin-halo--two {
+    height: 300px;
+    width: 300px;
+    top: 3%;
+  }
+  .coin-shadow {
+    margin: 18px 0 18px;
+  }
+  .coin-stage-copy h2 {
+    font-size: 24px;
+  }
+  .coin-stage-label {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+  .coin-stage-copy p {
+    font-size: 11px;
+  }
+}

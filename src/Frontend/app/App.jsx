@@ -1,8 +1,13 @@
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import AppLayout from "./AppLayout.jsx";
 import HomePage from "../features/home/HomePage.jsx";
 import CasinoLobby from "../features/casino/CasinoLobby.jsx";
 import Sports from "../features/sports/components/Sports/Sports.jsx";
+import {
+  DemoGamesLayout,
+  LuckyJet,
+  CoinFlip,
+} from "../../Games/yatharth-games/index.js";
 import NotFound from "./NotFound.jsx";
 
 export default function App() {
@@ -12,6 +17,11 @@ export default function App() {
         <Route index element={<HomePage />} />
         <Route path="casino" element={<CasinoLobby />} />
         <Route path="sports" element={<Sports />} />
+        <Route path="games" element={<DemoGamesLayout />}>
+          <Route index element={<Navigate to="lucky-jet" replace />} />
+          <Route path="lucky-jet" element={<LuckyJet />} />
+          <Route path="coin-flip" element={<CoinFlip />} />
+        </Route>
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

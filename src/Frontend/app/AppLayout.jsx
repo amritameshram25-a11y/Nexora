@@ -34,17 +34,21 @@ function SidebarDrawer() {
 
 export default function AppLayout() {
   const { pathname, hash, key } = useLocation();
-  const casinoActive = pathname === "/casino";
+  const casinoActive = pathname === "/casino" || pathname.startsWith("/games/");
 
   useEffect(() => {
     document.title =
-      pathname === "/sports"
-        ? "Nexora | Sports"
-        : pathname === "/casino"
-          ? "Nexora | Casino Lobby"
-          : pathname === "/"
-            ? "Nexora | Home"
-            : "Nexora | Page not found";
+      pathname === "/games/lucky-jet"
+        ? "Nexora | Lucky Jet Demo"
+        : pathname === "/games/coin-flip"
+          ? "Nexora | Coin Flip Demo"
+          : pathname === "/sports"
+            ? "Nexora | Sports"
+            : pathname === "/casino"
+              ? "Nexora | Casino Lobby"
+              : pathname === "/"
+                ? "Nexora | Home"
+                : "Nexora | Page not found";
     const frame = requestAnimationFrame(() => {
       const anchor = hash && document.getElementById(hash.slice(1));
       if (anchor) anchor.scrollIntoView();
