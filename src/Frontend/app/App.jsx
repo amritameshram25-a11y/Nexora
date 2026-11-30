@@ -7,6 +7,10 @@ import {
   DemoGamesLayout,
   LuckyJet,
   CoinFlip,
+  Limbo,
+  Crash,
+  LuckyRoad,
+  Mines,
 } from "../../Games/yatharth-games/index.js";
 import NotFound from "./NotFound.jsx";
 
@@ -21,6 +25,10 @@ export default function App() {
           <Route index element={<Navigate to="lucky-jet" replace />} />
           <Route path="lucky-jet" element={<LuckyJet />} />
           <Route path="coin-flip" element={<CoinFlip />} />
+          <Route path="limbo" element={<Limbo />} />
+          <Route path="crash" element={<Crash />} />
+          <Route path="lucky-road" element={<LuckyRoad />} />
+          <Route path="mines" element={<Mines />} />
         </Route>
         <Route path="*" element={<NotFound />} />
       </Route>

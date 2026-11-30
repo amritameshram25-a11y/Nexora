@@ -1,14 +1,9 @@
+import { getGameRoute } from "../../../../Games/yatharth-games/shared/game-catalog.js";
 import { Link } from "react-router-dom";
 import Media from "../../../components/ui/Media.jsx";
 
 export default function GameCard({ game }) {
-  const slug = game.name.toLowerCase().replaceAll(" ", "");
-  const route =
-    slug === "luckyjet"
-      ? "/games/lucky-jet"
-      : slug === "coinflip"
-        ? "/games/coin-flip"
-        : null;
+  const route = getGameRoute(game);
   const Wrapper = route ? Link : "div";
   return (
     <article

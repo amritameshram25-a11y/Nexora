@@ -111,7 +111,7 @@ export const homeFixture = {
     "Coinflip",
     "Limbo",
     "Crash",
-    "Lucky Loot",
+    "Lucky Road",
     "Mines",
     "Blackjack",
     "Speed",

@@ -1,0 +1,51 @@
+.yg-extra .limbo-stage {
+  background:
+    radial-gradient(ellipse at 50% 80%, #66391c88, transparent 65%),
+    linear-gradient(150deg, #251d23, #131825);
+}
+.limbo-ring {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border: 1px solid #ef9c4b33;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 35px #e0893210,
+    0 0 0 70px #e0893208;
+}
+.limbo-stage .extra-readout strong {
+  color: #ffc581;
+  text-shadow: 0 0 55px #e4a24d33;
+}
+.limbo-stage--rolling .limbo-ring {
+  animation: limbo-pulse 0.5s ease-in-out infinite alternate;
+}
+.limbo-stage--won .extra-readout strong {
+  color: #8ae4bb;
+}
+.limbo-stage--lost .extra-readout strong {
+  color: #e48d96;
+}
+.limbo-mark {
+  position: absolute;
+  right: 30px;
+  bottom: 10px;
+  font-size: 110px;
+  font-weight: 300;
+  color: #e89e3f22;
+}
+@keyframes limbo-pulse {
+  to {
+    transform: scale(1.1);
+    opacity: 0.5;
+  }
+}
+@media (max-width: 760px) {
+  .limbo-ring {
+    width: 220px;
+    height: 220px;
+  }
+  .limbo-mark {
+    font-size: 80px;
+  }
+}

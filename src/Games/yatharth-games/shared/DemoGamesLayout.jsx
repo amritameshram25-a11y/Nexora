@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 import { Link, NavLink, Outlet } from "react-router-dom";
+import { playableGames } from "./game-catalog.js";
 import { DemoWalletContext } from "./DemoWalletContext.js";
 import { cents, money, validStake } from "./demo-engine.js";
 import "./styles/games.css";
@@ -41,7 +42,7 @@ export default function DemoGamesLayout() {
               ‹ Back to casino
             </Link>
             <p className="yg-eyebrow">
-              YATHARTH GAMES <span>DEMO</span>
+              Nexora GAMES <span>DEMO</span>
             </p>
           </div>
           <div className="yg-wallet">
@@ -53,8 +54,11 @@ export default function DemoGamesLayout() {
           </div>
         </header>
         <nav className="yg-nav" aria-label="Yatharth games">
-          <NavLink to="/games/lucky-jet">Lucky Jet</NavLink>
-          <NavLink to="/games/coin-flip">Coin Flip</NavLink>
+          {playableGames.map((game) => (
+            <NavLink key={game.slug} to={`/games/${game.slug}`}>
+              {game.name}
+            </NavLink>
+          ))}
         </nav>
         <Outlet />
         <p className="yg-disclaimer">

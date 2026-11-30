@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
+import { playableGames } from "../../Games/yatharth-games/shared/game-catalog.js";
 import Navbar from "../components/layout/Navbar.jsx";
 import Sidebar from "../components/layout/Sidebar.jsx";
 import "../styles/app.css";
@@ -37,18 +38,18 @@ export default function AppLayout() {
   const casinoActive = pathname === "/casino" || pathname.startsWith("/games/");
 
   useEffect(() => {
-    document.title =
-      pathname === "/games/lucky-jet"
-        ? "Nexora | Lucky Jet Demo"
-        : pathname === "/games/coin-flip"
-          ? "Nexora | Coin Flip Demo"
-          : pathname === "/sports"
-            ? "Nexora | Sports"
-            : pathname === "/casino"
-              ? "Nexora | Casino Lobby"
-              : pathname === "/"
-                ? "Nexora | Home"
-                : "Nexora | Page not found";
+    const game = playableGames.find(
+      (entry) => pathname === `/games/${entry.slug}`,
+    );
+    document.title = game
+      ? `Nexora | ${game.name} Demo`
+      : pathname === "/sports"
+        ? "Nexora | Sports"
+        : pathname === "/casino"
+          ? "Nexora | Casino Lobby"
+          : pathname === "/"
+            ? "Nexora | Home"
+            : "Nexora | Page not found";
     const frame = requestAnimationFrame(() => {
       const anchor = hash && document.getElementById(hash.slice(1));
       if (anchor) anchor.scrollIntoView();

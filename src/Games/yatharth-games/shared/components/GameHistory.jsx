@@ -15,7 +15,11 @@ export default function GameHistory({ rounds, type }) {
               <tr>
                 <th>Round</th>
                 <th>
-                  {type === "jet" ? "Crash / cash-out" : "Choice / result"}
+                  {type === "jet"
+                    ? "Crash / cash-out"
+                    : type === "other"
+                      ? "Round result"
+                      : "Choice / result"}
                 </th>
                 <th>Stake</th>
                 <th>Payout</th>
