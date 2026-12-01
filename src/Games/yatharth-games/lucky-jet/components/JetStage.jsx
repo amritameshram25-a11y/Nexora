@@ -1,3 +1,4 @@
+import JetPilot from "./JetPilot.jsx";
 export default function JetStage({ round }) {
   const flying = round.phase === "flying";
   const ended = round.phase === "crashed";
@@ -62,17 +63,7 @@ export default function JetStage({ round }) {
         />
       </svg>
       <div className="jet-rocket" aria-hidden="true">
-        <svg viewBox="0 0 160 160">
-          <path d="M38 106 18 137 57 125Z" fill="#ffad54" />
-          <path d="M44 111 30 132 58 119Z" fill="#fff0af" />
-          <path
-            d="M48 95 35 69 78 73 123 30 135 25 132 43 90 91 94 129 65 113Z"
-            fill="#d9c7ff"
-          />
-          <path d="M56 102 124 33 84 106Z" fill="#9861ee" />
-          <path d="M96 55 109 43 120 48 106 63Z" fill="#162044" />
-          <path d="M48 95 65 113 53 119 39 105Z" fill="#b389fa" />
-        </svg>
+        <JetPilot />
       </div>
       <div className="jet-axis" aria-hidden="true">
         <span>0s</span>

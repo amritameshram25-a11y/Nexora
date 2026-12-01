@@ -1,12 +1,13 @@
+import { useBetHistory } from "./useBetHistory.js";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useDemoWallet } from "../DemoWalletContext.js";
 
-export function useDemoRound() {
+export function useDemoRound(gameId) {
   const { balance, reserve, settle } = useDemoWallet();
   const active = useRef(null);
-  const counter = useRef(0);
   const [isActive, setIsActive] = useState(false);
-  const [history, setHistory] = useState([]);
+  const [history, setHistory] = useBetHistory(gameId);
+  const counter = useRef(history[0]?.number || 0);
   const [error, setError] = useState("");
   const begin = useCallback(
     (value) => {
@@ -31,11 +32,11 @@ export function useDemoRound() {
       active.current = null;
       const payout = settle(ticket.id, multiplier);
       const record = { ...ticket, number: ++counter.current, payout, detail };
-      setHistory((previous) => [record, ...previous].slice(0, 12));
+      setHistory((previous) => [record, ...previous].slice(0, 50));
       setIsActive(false);
       return payout;
     },
-    [settle],
+    [settle, setHistory],
   );
   useEffect(
     () => () => {

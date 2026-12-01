@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useDemoRound } from "../../shared/hooks/useDemoRound.js";
 import { limboResult, validateTarget } from "../../shared/game-rules.js";
 export function useLimbo() {
-  const engine = useDemoRound();
+  const engine = useDemoRound("limbo");
   const timer = useRef(null);
   const [round, setRound] = useState({ phase: "ready", result: 1, payout: 0 });
   function play(stake, value) {

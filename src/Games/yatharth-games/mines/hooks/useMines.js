@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { useDemoRound } from "../../shared/hooks/useDemoRound.js";
 import { mineMultiplier, minePositions } from "../../shared/game-rules.js";
 export function useMines() {
-  const engine = useDemoRound();
+  const engine = useDemoRound("mines");
   const board = useRef(null);
   const [round, setRound] = useState({
     phase: "ready",

@@ -1,6 +1,15 @@
-import LuckyJet from "../lucky-jet/LuckyJet.jsx";
+import FlightGame from "../shared/components/FlightGame.jsx";
 import CrashStage from "./components/CrashStage.jsx";
+import CrashBetPanel from "./components/CrashBetPanel.jsx";
 import "./styles/crash.css";
 export default function Crash() {
-  return <LuckyJet variant="crash" Stage={CrashStage} />;
+  return (
+    <FlightGame
+      gameId="crash"
+      name="Crash"
+      Stage={CrashStage}
+      BetPanel={CrashBetPanel}
+      className="crash-game"
+    />
+  );
 }

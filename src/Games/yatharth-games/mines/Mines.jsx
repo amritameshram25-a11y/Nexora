@@ -1,5 +1,5 @@
+import MinesBetPanel from "./components/MinesBetPanel.jsx";
 import { useState } from "react";
-import StakeInput from "../shared/components/StakeInput.jsx";
 import GameFrame from "../shared/components/GameFrame.jsx";
 import { money } from "../shared/demo-engine.js";
 import { useMines } from "./hooks/useMines.js";
@@ -15,6 +15,7 @@ export default function Mines() {
       eyebrow="FIND YOUR NEXT GEM"
       accent="yg-teal"
       stage={<MinesBoard round={game.round} onReveal={game.reveal} />}
+      gameId="mines"
       history={game.history}
       error={game.error}
       status={
@@ -27,46 +28,13 @@ export default function Mines() {
               : "Choose your mine count and start."
       }
     >
-      <p className="yg-eyebrow">THE MINEFIELD</p>
-      <h2>One more gem?</h2>
-      <p className="yg-muted">
-        Safe tiles increase your multiplier. Cash out before revealing a mine.
-        Payouts include your stake.
-      </p>
-      <label className="extra-field">
-        Number of mines
-        <select
-          aria-label="Number of mines"
-          value={count}
-          disabled={game.isActive}
-          onChange={(event) => setCount(Number(event.target.value))}
-        >
-          {[1, 3, 5, 10].map((value) => (
-            <option key={value} value={value}>
-              {value} mines · {25 - value} gems
-            </option>
-          ))}
-        </select>
-      </label>
-      <StakeInput
-        value={stake}
-        onChange={setStake}
-        balance={game.balance}
-        disabled={game.isActive}
+      <MinesBetPanel
+        stake={stake}
+        setStake={setStake}
+        count={count}
+        setCount={setCount}
+        game={game}
       />
-      {game.isActive ? (
-        <button
-          className="yg-primary yg-primary--cashout"
-          disabled={!game.round.picked.length}
-          onClick={game.cashOut}
-        >
-          Cash out · {money(Number(stake) * game.round.multiplier)}
-        </button>
-      ) : (
-        <button className="yg-primary" onClick={() => game.start(stake, count)}>
-          Start minefield
-        </button>
-      )}
     </GameFrame>
   );
 }

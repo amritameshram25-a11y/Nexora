@@ -1,3 +1,4 @@
+import { useBetHistory } from "../../shared/hooks/useBetHistory.js";
 import { useEffect, useRef, useState } from "react";
 import { useDemoWallet } from "../../shared/DemoWalletContext.js";
 import { randomUnit } from "../../shared/demo-engine.js";
@@ -6,14 +7,14 @@ export function useCoinFlip() {
   const { reserve, settle } = useDemoWallet();
   const timer = useRef(null);
   const active = useRef(null);
-  const counter = useRef(0);
   const [round, setRound] = useState({
     phase: "ready",
     result: "heads",
     won: false,
     payout: 0,
   });
-  const [history, setHistory] = useState([]);
+  const [history, setHistory] = useBetHistory("coin-flip");
+  const counter = useRef(history[0]?.number || 0);
   const [error, setError] = useState("");
   const flip = (value, choice) => {
     if (active.current) return;
@@ -39,7 +40,7 @@ export function useCoinFlip() {
               detail: `${choice} / ${result}`,
             },
             ...previous,
-          ].slice(0, 12),
+          ].slice(0, 50),
         );
       }, 1800);
     } catch (failure) {

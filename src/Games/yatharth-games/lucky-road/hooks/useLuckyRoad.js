@@ -3,7 +3,7 @@ import { useDemoRound } from "../../shared/hooks/useDemoRound.js";
 import { roadChances, roadMultiplier } from "../../shared/game-rules.js";
 import { randomUnit } from "../../shared/demo-engine.js";
 export function useLuckyRoad() {
-  const engine = useDemoRound();
+  const engine = useDemoRound("lucky-road");
   const journey = useRef(null);
   const timer = useRef(null);
   const [round, setRound] = useState({

@@ -1,0 +1,372 @@
+.bet-activity {
+  margin-top: 20px;
+}
+.bet-activity > header > span {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #7f95b7;
+}
+.bet-history-tabs {
+  display: flex;
+  gap: 5px;
+  overflow: auto;
+  border-bottom: 1px solid #2d3b54;
+  margin: 18px 0 20px;
+  padding-bottom: 8px;
+}
+.bet-history-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 12px 17px;
+  min-height: 44px;
+  background: transparent;
+  color: #8e9fbb;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.bet-history-tabs button[aria-selected="true"] {
+  color: #eee5ff;
+  border-color: #5b477b;
+  background: #302642;
+}
+.bet-history-tabs button > span {
+  background: #ffffff12;
+  border-radius: 20px;
+  padding: 2px 7px;
+  font-size: 10px;
+}
+.bet-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.bet-stats > div {
+  min-width: 0;
+  border: 1px solid #2d3b54;
+  border-radius: 9px;
+  background: #182338;
+  padding: 14px;
+  display: grid;
+  gap: 9px;
+}
+.bet-stats span {
+  font-size: 11px;
+  color: #9cadc8;
+}
+.bet-stats strong {
+  font-size: 18px;
+  letter-spacing: -0.5px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.bet-filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: #8f9fb8;
+  margin-bottom: 8px;
+}
+.bet-filter select {
+  min-height: 40px;
+  border: 1px solid #35435b;
+  border-radius: 7px;
+  padding: 7px 12px;
+  background: #1b283e;
+  color: #d7e3f7;
+  font: inherit;
+}
+.bet-activity table {
+  margin-top: 8px;
+  white-space: normal;
+}
+.bet-activity td {
+  font-size: 12px;
+  min-width: 80px;
+  max-width: 300px;
+}
+.bet-activity td small {
+  display: block;
+  font-size: 10px;
+  color: #91a2be;
+  line-height: 1.6;
+  margin-top: 4px;
+}
+.bet-record-button {
+  border: 0;
+  border-bottom: 1px dashed #627a9e;
+  padding: 4px 0;
+  background: transparent;
+  color: #b9d7ff;
+  font-size: 12px;
+  cursor: pointer;
+}
+.bet-outcome {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  background: #304058;
+  color: #bdcbe0;
+}
+.bet-outcome--won {
+  background: #143d33;
+  color: #85dcb8;
+}
+.bet-outcome--lost {
+  background: #422638;
+  color: #f09caf;
+}
+.bet-load-more {
+  margin-top: 16px;
+  border: 1px solid #3f4f6b;
+  background: #21314a;
+  color: #c4d4ef;
+  border-radius: 8px;
+  min-height: 42px;
+  padding: 9px 20px;
+  font-size: 12px;
+}
+.bet-storage-note {
+  font-size: 10px;
+  color: #7c8ea9;
+  line-height: 1.7;
+  margin: 18px 0 0;
+}
+.bet-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.bet-details > div {
+  padding: 14px;
+  background: #19253b;
+  border: 1px solid #2d3d58;
+  border-radius: 8px;
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+}
+.bet-details span {
+  font-size: 11px;
+  color: #91a5c2;
+}
+.bet-details strong {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  font-weight: 600;
+}
+.bet-details .bet-round-id {
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+}
+.bet-expanded {
+  margin-top: 20px;
+  border-top: 1px solid #34435d;
+  padding-top: 18px;
+}
+.bet-expanded > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+.bet-expanded h3 {
+  font-size: 15px;
+  margin: 0;
+}
+.bet-expanded > header button {
+  padding: 8px 12px;
+  min-height: 40px;
+  background: #24334a;
+  color: #c1d2ee;
+  border: 1px solid #394963;
+  border-radius: 7px;
+  font-size: 11px;
+}
+.bet-rules {
+  padding-left: 22px;
+  margin: 0;
+  max-width: 750px;
+}
+.bet-rules li {
+  padding: 7px 0 10px 8px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #afc0d9;
+}
+.bet-rules li::marker {
+  color: #b28ade;
+}
+@media (max-width: 650px) {
+  .bet-activity {
+    padding: 18px 14px;
+  }
+  .bet-activity > header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .bet-activity > header h2 {
+    font-size: 16px;
+  }
+  .bet-history-tabs {
+    gap: 3px;
+    margin-top: 14px;
+  }
+  .bet-history-tabs button {
+    padding: 11px 12px;
+    font-size: 12px;
+  }
+  .bet-stats {
+    gap: 6px;
+  }
+  .bet-stats > div {
+    padding: 11px 8px;
+  }
+  .bet-stats span {
+    font-size: 10px;
+    line-height: 1.5;
+  }
+  .bet-stats strong {
+    font-size: 15px;
+  }
+  .bet-filter {
+    justify-content: space-between;
+    margin-bottom: 15px;
+  }
+  .bet-filter select {
+    min-height: 44px;
+    font-size: 13px;
+  }
+  .bet-activity .yg-history-scroll {
+    overflow: visible;
+  }
+  .bet-activity table,
+  .bet-activity tbody {
+    display: block;
+    width: 100%;
+    margin: 0;
+  }
+  .bet-activity thead {
+    display: none;
+  }
+  .bet-activity tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 15px 12px;
+    border: 1px solid #30415c;
+    border-radius: 10px;
+    background: #172339;
+    margin-bottom: 10px;
+  }
+  .bet-activity td {
+    display: block;
+    min-width: 0;
+    max-width: none;
+    border: 0 !important;
+    padding: 0 !important;
+    font-size: 14px;
+    text-align: left !important;
+    overflow-wrap: anywhere;
+  }
+  .bet-activity td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 5px;
+    color: #8ea2c2;
+    font-size: 10px;
+  }
+  .bet-activity td:nth-child(1),
+  .bet-activity td:nth-child(2) {
+    grid-column: 1/-1;
+  }
+  .bet-activity td:nth-child(1) {
+    position: relative;
+    padding-right: 0 !important;
+  }
+  .bet-activity td:nth-child(1)::before {
+    display: none;
+  }
+  .bet-activity td:nth-child(1) small {
+    display: inline-block;
+    margin-left: 12px;
+    font-size: 11px;
+  }
+  .bet-activity td:nth-child(2)::before {
+    display: none;
+  }
+  .bet-record-button {
+    min-height: 35px;
+    font-size: 14px;
+  }
+  .bet-activity td small {
+    font-size: 11px;
+  }
+  .bet-outcome {
+    font-size: 11px;
+  }
+  .bet-details {
+    gap: 8px;
+  }
+  .bet-details > div {
+    padding: 12px;
+  }
+  .bet-details > div:first-child {
+    grid-column: 1/-1;
+  }
+  .bet-details strong {
+    font-size: 13px;
+  }
+  .bet-details span {
+    font-size: 10px;
+  }
+  .bet-storage-note {
+    font-size: 11px;
+  }
+  .bet-rules li {
+    font-size: 14px;
+  }
+  .bet-load-more {
+    width: 100%;
+    min-height: 44px;
+  }
+}
+@media (max-width: 380px) {
+  .bet-history-tabs button {
+    padding: 10px 9px;
+    font-size: 11px;
+  }
+  .bet-stats strong {
+    font-size: 13px;
+  }
+  .bet-stats span {
+    font-size: 9px;
+  }
+  .bet-details {
+    grid-template-columns: 1fr;
+  }
+  .bet-details > div:first-child {
+    grid-column: auto;
+  }
+}
+@media (max-width: 480px) {
+  .bet-history-tabs {
+    scrollbar-width: none;
+  }
+  .bet-history-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .bet-history-tabs button {
+    padding: 11px 10px;
+    font-size: 11px;
+  }
+}

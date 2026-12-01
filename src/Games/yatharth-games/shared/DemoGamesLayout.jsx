@@ -1,9 +1,9 @@
 import { useCallback, useRef, useState } from "react";
-import { Link, NavLink, Outlet } from "react-router-dom";
-import { playableGames } from "./game-catalog.js";
+import { Link, Outlet } from "react-router-dom";
 import { DemoWalletContext } from "./DemoWalletContext.js";
-import { cents, money, validStake } from "./demo-engine.js";
+import { cents, validStake } from "./demo-engine.js";
 import "./styles/games.css";
+import "./styles/bet-panel.css";
 
 export default function DemoGamesLayout() {
   const funds = useRef(10000);
@@ -34,37 +34,18 @@ export default function DemoGamesLayout() {
     setBalance(10000);
   };
   return (
-    <DemoWalletContext.Provider value={{ balance, reserve, settle }}>
-      <main className="yg-shell">
-        <header className="yg-header">
-          <div>
-            <Link className="yg-back" to="/casino">
-              ‹ Back to casino
-            </Link>
-            <p className="yg-eyebrow">
-              Nexora GAMES <span>DEMO</span>
-            </p>
-          </div>
-          <div className="yg-wallet">
-            <span>DEMO CREDITS</span>
-            <strong>{money(balance)}</strong>
-            <button onClick={reset} disabled={pendingCount > 0}>
-              Reset credits
-            </button>
-          </div>
-        </header>
-        <nav className="yg-nav" aria-label="Yatharth games">
-          {playableGames.map((game) => (
-            <NavLink key={game.slug} to={`/games/${game.slug}`}>
-              {game.name}
-            </NavLink>
-          ))}
-        </nav>
+    <DemoWalletContext.Provider
+      value={{ balance, reserve, settle, reset, pendingCount }}
+    >
+      <main className="yg-shell reference-games-root">
+        <div className="rg-site-breadcrumb">
+          <Link to="/casino">‹ Back to Casino</Link>
+          <span>Yatharth Games · Virtual-credit demo</span>
+        </div>
         <Outlet />
-        <p className="yg-disclaimer">
-          Local demo · Virtual credits only · No real-money bets or payouts.
-          Balance resets on refresh. Leaving an unfinished round refunds its
-          stake.
+        <p className="rg-root-note">
+          Local demo only. Wallet resets when you leave. Previous completed bets
+          stay saved in this browser.
         </p>
       </main>
     </DemoWalletContext.Provider>
