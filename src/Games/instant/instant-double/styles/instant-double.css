@@ -1,0 +1,71 @@
+.game-card--instant-double .game-card__panel {border-color: rgba(130,190,255,.9);background: radial-gradient(ellipse at 50% 80%,rgba(54,159,255,.9),transparent 40%),linear-gradient(155deg,#1268f2,#0743c5 60%,#0b77df);box-shadow: 0 0 0 3px rgba(52,117,231,.2),0 17px 38px rgba(0,0,0,.4),inset 0 0 28px rgba(5,25,90,.38);}
+.game-card--instant-double .game-card__status {color: #c4d9e8;}
+.game-card--instant-double .game-card__status-dot {background: #72c4ff;box-shadow: 0 0 10px rgba(114,196,255,.65);}
+.game-card--instant-double .game-card__title {top: 37px;font-size: 27px;line-height: .96;}
+.game-card--instant-double .game-card__badge {color: #e4f1ff;}
+.game-card--instant-double .instant-double-card__artwork {right: -3px;bottom: -3px;height: 210px;filter: drop-shadow(0 11px 8px rgba(2,12,29,.4));}
+
+.double-stage {
+  min-height: 400px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 20px;
+  padding: 24px;
+  text-align: center;
+  background: radial-gradient(ellipse at center, #163d50, #092631 70%);
+}
+.double-disc {
+  width: 170px;
+  height: 170px;
+  display: grid;
+  place-items: center;
+  border: 9px solid #69b6e9;
+  border-radius: 50%;
+  background: #12394a;
+  box-shadow: 0 0 50px #69b6e922;
+}
+.double-disc strong {
+  font-size: 60px;
+  color: #effff5;
+}
+.double-disc--red {
+  background: #9d3947;
+}
+.double-disc--black {
+  background: #101a17;
+}
+.double-disc--zero {
+  background: #245e79;
+}
+.double-choices {
+  display: flex;
+  gap: 10px;
+  margin: 18px 0;
+}
+.double-choices button {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #295364;
+  background: #0b2b39;
+  color: #e8f4f7;
+  border-radius: 8px;
+  text-transform: capitalize;
+}
+.double-choices button[aria-pressed="true"] {
+  border-color: #69b6e9;
+  background: #17526a;
+}
+@keyframes double-spin {
+  to {
+    transform: rotateY(360deg);
+  }
+}
+.is-drawing .double-disc {
+  animation: double-spin 0.5s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-drawing .double-disc {
+    animation: none;
+  }
+}

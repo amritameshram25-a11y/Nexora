@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
-import { playableGames } from "../../Games/yatharth-games/shared/game-catalog.js";
+import { playableGames } from "../../Games/shared/game-catalog.js";
 import Navbar from "../components/layout/Navbar.jsx";
 import Sidebar from "../components/layout/Sidebar.jsx";
 import "../styles/app.css";

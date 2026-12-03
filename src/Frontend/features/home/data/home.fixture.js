@@ -113,6 +113,11 @@ export const homeFixture = {
     "Crash",
     "Lucky Road",
     "Mines",
+    "Crypto Merge",
+    "Dice",
+    "Instant Double",
+    "Penalty",
+    "Towers Climb",
     "Blackjack",
     "Speed",
   ].map((name, index) => ({
@@ -130,7 +135,7 @@ export const homeFixture = {
       "#00b0d7",
       "#04377e",
       "#630bba",
-    ][index],
-    symbol: ["✦", "♛", "◉", "↗", "ϟ", "♜", "◆", "♠", "»"][index],
+    ][index % 9],
+    symbol: ["✦", "♛", "◉", "↗", "ϟ", "♜", "◆", "♠", "»"][index % 9],
   })),
 };

@@ -1,4 +1,3 @@
-
 const accents = [
   "#7048e8",
   "#cc32d7",
@@ -53,6 +52,11 @@ export const casinoFixture = {
           "Crash",
           "Lucky Road",
           "Mines",
+          "Crypto Merge",
+          "Dice",
+          "Instant Double",
+          "Penalty",
+          "Towers Climb",
           "Blackjack",
         ],
         "Nexora Games",

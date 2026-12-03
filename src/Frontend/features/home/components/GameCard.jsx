@@ -1,4 +1,4 @@
-import { getGameRoute } from "../../../../Games/yatharth-games/shared/game-catalog.js";
+import { getGameRoute } from "../../../../Games/shared/game-catalog.js";
 import { Link } from "react-router-dom";
 import Media from "../../../components/ui/Media.jsx";
 

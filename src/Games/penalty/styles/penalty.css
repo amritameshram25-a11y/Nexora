@@ -1,0 +1,293 @@
+.penalty-game,
+.penalty-intro {
+  background: #0c1b21;
+  color: #eaf3f7;
+  border: 1px solid #2c424c;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.penalty-game button,
+.penalty-intro button {
+  min-height: 40px;
+  padding: 10px;
+  border: 1px solid #324a54;
+  border-radius: 8px;
+  color: #e8f2f7;
+  background: #1f3640;
+  font: inherit;
+}
+.penalty-game input {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #344c56;
+  border-radius: 8px;
+  background: #102129;
+  color: #e8f2f7;
+  padding: 10px;
+}
+.penalty-game__header,
+.penalty-intro__header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #2c424c;
+}
+.penalty-game__header-tools,
+.penalty-intro__tools {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+.penalty-intro__tools svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+}
+.penalty-game__board {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  min-height: 620px;
+}
+.penalty-game__controls {
+  background: #15272f;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.penalty-game__balance {
+  font-size: 24px;
+  font-weight: 700;
+}
+.penalty-game__bet-panel {
+  display: grid;
+  gap: 10px;
+}
+.penalty-game__bet-options {
+  display: flex;
+  gap: 8px;
+}
+.penalty-game__bet-options button {
+  flex: 1;
+}
+.penalty-game button.penalty-game__bet-button {
+  background: #74c0e1;
+  color: #0b1c24;
+  font-weight: 700;
+  min-height: 54px;
+}
+.penalty-game__multipliers {
+  display: grid;
+  gap: 10px;
+}
+.penalty-game__flags {
+  margin-top: auto;
+}
+.penalty-game__flags > div {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.penalty-game__flags .is-active {
+  border-color: #74c0e1;
+}
+.penalty-game__arena {
+  position: relative;
+  overflow: hidden;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 620px;
+  background: radial-gradient(ellipse at 50% 80%, #326276, #152d38 75%);
+}
+.penalty-game__brand-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.penalty-game__brand-row b {
+  font-size: 30px;
+}
+.penalty-game__brand-row i {
+  font-size: 12px;
+  background: #74c0e1;
+  color: #101f26;
+  padding: 5px;
+  border-radius: 4px;
+}
+.penalty-game__arena .game-sound-controls {
+  margin-top: 15px;
+}
+.penalty-game__arena .game-sound-controls label {
+  display: none;
+}
+.penalty-game__gear {
+  display: none;
+}
+.penalty-game__versus {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin: 20px 0;
+}
+.penalty-game__badge {
+  font-size: 22px;
+}
+.penalty-game__goal {
+  width: min(600px, 100%);
+  margin-top: 24px;
+  perspective: 600px;
+}
+.penalty-game__goal-frame {
+  position: relative;
+  aspect-ratio: 2;
+  border: 8px solid #edf5f8;
+  border-bottom: 2px solid #d0e2e9;
+  border-radius: 5px;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 18px, #d0e2e933 19px 20px),
+    repeating-linear-gradient(90deg, #0d232d77 0 23px, #d0e2e933 24px 25px);
+  box-shadow: 0 20px 30px #0004;
+}
+.penalty-game__targets-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 5px;
+  padding: 8px;
+}
+.penalty-game__targets-grid button {
+  border: 1px dashed #bbe1f144;
+  background: #79bad60b;
+  min-height: 30px;
+}
+.penalty-game__targets-grid button:hover {
+  background: #74c0e155;
+}
+.penalty-game__keeper {
+  position: absolute;
+  bottom: 0;
+  left: 43%;
+  width: 14%;
+  height: 65%;
+  background: linear-gradient(#eac39a 0 20%, #e8a834 21% 65%, #283237 66%);
+  border-radius: 30% 30% 10% 10%;
+  pointer-events: none;
+}
+.penalty-game__keeper-hands {
+  position: absolute;
+  top: 30%;
+  left: -40%;
+  width: 180%;
+  height: 15%;
+  background: #e8a834;
+  border-radius: 8px;
+}
+.penalty-game__message {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  margin-top: 35px;
+}
+.penalty-play-ball {
+  position: absolute;
+  width: 54px;
+  height: 54px;
+  bottom: 30px;
+  left: calc(50% - 27px);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 35% 30%, white, #9cb2bb);
+  color: #172b34;
+  box-shadow: 0 15px 15px #0004;
+  transition: transform 0.35s;
+  pointer-events: none;
+}
+.penalty-play-ball--left {
+  transform: translate(-100px, -190px) scale(0.55);
+}
+.penalty-play-ball--right {
+  transform: translate(100px, -190px) scale(0.55);
+}
+.penalty-play-ball--left-center,
+.penalty-play-ball--right-center {
+  transform: translateY(-160px) scale(0.65);
+}
+.penalty-intro__stage {
+  display: grid;
+  place-items: center;
+  min-height: 400px;
+  background: radial-gradient(ellipse, #284b5a, #0b1c24);
+}
+.penalty-intro__dialog {
+  padding: 24px;
+  background: #172e38;
+  border-radius: 12px;
+}
+.penalty-intro__actions {
+  display: flex;
+  gap: 10px;
+}
+.penalty-footer {
+  padding: 24px;
+  background: #10232b;
+}
+.penalty-footer svg {
+  width: 24px;
+  height: 24px;
+}
+.penalty-footer a {
+  color: #96c5d9;
+}
+@media (max-width: 760px) {
+  .penalty-game__board {
+    grid-template-columns: 1fr;
+  }
+  .penalty-game__arena {
+    grid-row: 1;
+    min-height: 460px;
+    padding: 16px;
+  }
+  .penalty-game__header {
+    padding: 12px;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .penalty-game__controls {
+    padding: 18px;
+  }
+  .penalty-game__brand-row b {
+    font-size: 24px;
+  }
+  .penalty-game__goal {
+    margin-top: 10px;
+  }
+  .penalty-game__versus {
+    margin: 8px;
+  }
+  .penalty-game__message {
+    margin-top: 18px;
+    font-size: 18px;
+  }
+  .penalty-play-ball--left {
+    transform: translate(-80px, -120px) scale(0.55);
+  }
+  .penalty-play-ball--right {
+    transform: translate(80px, -120px) scale(0.55);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .penalty-play-ball {
+    transition: none;
+  }
+}

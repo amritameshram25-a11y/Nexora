@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
 import AppLayout from "./AppLayout.jsx";
 import HomePage from "../features/home/HomePage.jsx";
 import CasinoLobby from "../features/casino/CasinoLobby.jsx";
@@ -11,8 +11,19 @@ import {
   Crash,
   LuckyRoad,
   Mines,
-} from "../../Games/yatharth-games/index.js";
+  Dice,
+  InstantDouble,
+  CryptoMerge,
+  Penalty,
+  TowersClimb,
+} from "../../Games/index.js";
 import NotFound from "./NotFound.jsx";
+import "../../Games/shared/styles/game-theme.css";
+
+function GamePage({ Component }) {
+  const navigate = useNavigate();
+  return <Component onBack={() => navigate("/casino")} />;
+}
 
 export default function App() {
   return (
@@ -29,6 +40,20 @@ export default function App() {
           <Route path="crash" element={<Crash />} />
           <Route path="lucky-road" element={<LuckyRoad />} />
           <Route path="mines" element={<Mines />} />
+          <Route path="dice" element={<GamePage Component={Dice} />} />
+          <Route
+            path="instant-double"
+            element={<GamePage Component={InstantDouble} />}
+          />
+          <Route
+            path="crypto-merge"
+            element={<GamePage Component={CryptoMerge} />}
+          />
+          <Route path="penalty" element={<GamePage Component={Penalty} />} />
+          <Route
+            path="towers-climb"
+            element={<GamePage Component={TowersClimb} />}
+          />
         </Route>
         <Route path="*" element={<NotFound />} />
       </Route>
