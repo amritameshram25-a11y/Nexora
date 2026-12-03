@@ -1,0 +1,6 @@
+.game-card--instant-double .game-card__panel {border-color: rgba(130,190,255,.9);background: radial-gradient(ellipse at 50% 80%,rgba(54,159,255,.9),transparent 40%),linear-gradient(155deg,#1268f2,#0743c5 60%,#0b77df);box-shadow: 0 0 0 3px rgba(52,117,231,.2),0 17px 38px rgba(0,0,0,.4),inset 0 0 28px rgba(5,25,90,.38);}
+.game-card--instant-double .game-card__status {color: #c4d9e8;}
+.game-card--instant-double .game-card__status-dot {background: #72c4ff;box-shadow: 0 0 10px rgba(114,196,255,.65);}
+.game-card--instant-double .game-card__title {top: 37px;font-size: 27px;line-height: .96;}
+.game-card--instant-double .game-card__badge {color: #e4f1ff;}
+.game-card--instant-double .instant-double-card__artwork {right: -3px;bottom: -3px;height: 210px;filter: drop-shadow(0 11px 8px rgba(2,12,29,.4));}

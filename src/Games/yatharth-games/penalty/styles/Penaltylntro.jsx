@@ -1,0 +1,120 @@
+import { useEffect, useState } from 'react'
+import './styles/penalty.css'
+import PenaltyFooter from './components/PenaltyFooter.jsx'
+
+function PenaltyIntro({ onBack, onPlayDemo }) {
+  const [demoModeEnabled, setDemoModeEnabled] = useState(false)
+  const [bookmarked, setBookmarked] = useState(false)
+  const [isFullscreen, setIsFullscreen] = useState(false)
+  const [message, setMessage] = useState('')
+
+  useEffect(() => {
+    function syncFullscreenState() {
+      setIsFullscreen(Boolean(document.fullscreenElement))
+    }
+
+    document.addEventListener('fullscreenchange', syncFullscreenState)
+    return () => document.removeEventListener('fullscreenchange', syncFullscreenState)
+  }, [])
+
+  async function toggleFullscreen() {
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen()
+      } else {
+        await document.documentElement.requestFullscreen()
+      }
+    } catch {
+      setMessage('Could not change fullscreen mode.')
+    }
+  }
+
+  async function shareDemo() {
+    if (!navigator.share) {
+      setMessage('Sharing is not supported in this browser.')
+      return
+    }
+
+    try {
+      await navigator.share({
+        title: 'Penalty demo',
+        text: 'Try the Nexora Penalty demo.',
+        url: window.location.href,
+      })
+    } catch (error) {
+      if (!(error instanceof DOMException && error.name === 'AbortError')) {
+        setMessage('Could not share the demo.')
+      }
+    }
+  }
+
+  function openDemo() {
+    setDemoModeEnabled(true)
+    onPlayDemo()
+  }
+
+  return (
+    <main className="penalty-intro">
+      <header className="penalty-intro__header">
+        <button className="penalty-intro__back" type="button" onClick={onBack}>
+          <span aria-hidden="true">‹</span> Back
+        </button>
+        <button
+          className="penalty-intro__mode"
+          type="button"
+          aria-pressed={demoModeEnabled}
+          onClick={() => setDemoModeEnabled((enabled) => !enabled)}
+        >
+          Demo mode
+          <span className={demoModeEnabled ? 'is-on' : ''} aria-hidden="true" />
+        </button>
+        <div className="penalty-intro__tools">
+          <button type="button" onClick={shareDemo} aria-label="Share demo" title="Share demo">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 15V3m0 0L8 7m4-4 4 4M5 12v7h14v-7" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            className={bookmarked ? 'is-active' : ''}
+            onClick={() => setBookmarked((saved) => !saved)}
+            aria-label={bookmarked ? 'Remove bookmark' : 'Bookmark game'}
+            aria-pressed={bookmarked}
+            title={bookmarked ? 'Remove bookmark' : 'Bookmark game'}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4Z" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            className={isFullscreen ? 'is-active' : ''}
+            onClick={toggleFullscreen}
+            aria-label={isFullscreen ? 'Exit fullscreen mode' : 'Enter fullscreen mode'}
+            title={isFullscreen ? 'Exit fullscreen mode' : 'Enter fullscreen mode'}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M8 8l-5-5m13 5 5-5M3 21l5-5m13 5-5-5" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section className="penalty-intro__stage" aria-label="Penalty options">
+        <div className="penalty-intro__dialog">
+          <p>You can play in demo mode</p>
+          <div className="penalty-intro__actions">
+            <button type="button" onClick={() => setMessage('Login is unavailable in this demo.')}>
+              Log in
+            </button>
+            <button type="button" onClick={openDemo}>Demo mode</button>
+          </div>
+          {message && <p className="penalty-intro__message" role="status">{message}</p>}
+        </div>
+      </section>
+      <PenaltyFooter onBack={onBack} />
+    </main>
+  )
+}
+
+export default PenaltyIntro

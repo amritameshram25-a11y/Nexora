@@ -1,0 +1,10 @@
+.games-lobby__grid {display: grid;grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),226px));justify-content: center;gap: 28px;}
+.game-card--crypto .game-card__panel {border-color: rgba(136,181,222,.75);background: radial-gradient(ellipse at 50% 80%,rgba(180,126,37,.45),transparent 40%),linear-gradient(155deg,#253b50,#101c2a 64%,#263349);box-shadow: 0 0 0 3px rgba(81,132,180,.18),0 17px 38px rgba(0,0,0,.4),inset 0 0 28px rgba(7,17,29,.46);}
+.game-card--crypto .game-card__title {top: 37px;font-size: 30px;line-height: .96;}
+.game-card--crypto .game-card__badge {color: #f0dfb6;}
+.game-card--crypto .crypto-card__artwork {bottom: 10px;height: 205px;filter: drop-shadow(0 11px 8px rgba(2,12,29,.4));}
+.game-card--towers .game-card__panel {border-color: rgba(150,145,255,.82);background: radial-gradient(ellipse at 51% 80%,rgba(32,153,167,.38),transparent 43%),linear-gradient(155deg,#373275,#25214f 62%,#30265f);box-shadow: 0 0 0 3px rgba(112,101,220,.2),0 17px 38px rgba(0,0,0,.4),inset 0 0 28px rgba(8,9,38,.46);}
+.game-card--towers .game-card__title {top: 37px;font-size: 31px;line-height: .96;}
+.game-card--towers .game-card__badge {color: #e2ddff;}
+.game-card--towers .towers-card__artwork {bottom: 4px;height: 210px;filter: drop-shadow(0 11px 8px rgba(2,12,29,.4));}
+@media (max-width: 500px) {.games-lobby__grid {grid-template-columns: minmax(0,226px);gap: 24px;}}
