@@ -1,0 +1,1101 @@
+.token-page {
+  --tk-bg: #092631;
+  --tk-panel: #12394a;
+  --tk-line: #285365;
+  --tk-muted: #96bacb;
+  --tk-accent: #087cf4;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 38px 28px 50px;
+  color: #e9f4f9;
+  font-family: Arial, ui-sans-serif, system-ui, sans-serif;
+}
+.token-page * {
+  box-sizing: border-box;
+}
+.token-page button,
+.token-page input,
+.token-page select {
+  font: inherit;
+}
+.token-page button {
+  cursor: pointer;
+}
+.token-page button:focus-visible,
+.token-page input:focus-visible,
+.token-page select:focus-visible,
+.token-page summary:focus-visible {
+  outline: 2px solid #72c8ff;
+  outline-offset: 3px;
+}
+.token-page__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.token-title {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+}
+.token-title h1 {
+  font-size: 28px;
+  letter-spacing: -0.7px;
+  margin: 0;
+}
+.token-title h1 small {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--tk-muted);
+  letter-spacing: 0;
+  margin-left: 5px;
+}
+.token-coin {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border: 2px solid #f8d794;
+  border-radius: 50%;
+  color: #6c4d23;
+  background: radial-gradient(circle at 35% 25%, #fff0bc, #c69c56);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 27px;
+  box-shadow: inset 0 0 0 3px #9f753f66;
+}
+.token-coin--small {
+  width: 42px;
+  height: 42px;
+  font-size: 25px;
+}
+.token-coin--tiny {
+  width: 34px;
+  height: 34px;
+  font-size: 20px;
+}
+.token-demo-badge {
+  font-size: 10px;
+  letter-spacing: 1.1px;
+  color: #9fc7db;
+  background: #173f50;
+  border: 1px solid #2d5b70;
+  border-radius: 5px;
+  padding: 7px 9px;
+}
+.token-market-strip {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+  font-size: 14px;
+}
+.token-market-strip > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.token-market-strip small {
+  font-size: 13px;
+  color: var(--tk-muted);
+}
+.token-market-strip em {
+  font-size: 12px;
+  font-style: normal;
+  color: #70d7b4;
+}
+.token-panel,
+.token-wallet {
+  background: var(--tk-panel);
+  border: 1px solid var(--tk-line);
+  border-radius: 10px;
+}
+.token-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.token-overview {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+.token-sale {
+  padding: 24px;
+}
+.token-sale > span {
+  color: var(--tk-muted);
+  font-size: 13px;
+}
+.token-sale h2 {
+  margin: 7px 0 16px;
+  font-size: 30px;
+  letter-spacing: -1px;
+  line-height: 1.3;
+}
+.token-sale h2 small {
+  font-size: 14px;
+  letter-spacing: 0;
+  color: var(--tk-muted);
+  font-weight: 400;
+  white-space: nowrap;
+}
+.token-sale__progress {
+  height: 9px;
+  background: #0b2c3c;
+  border-radius: 9px;
+  overflow: hidden;
+}
+.token-sale__progress > span {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(
+    130deg,
+    #76d6ef 0 6px,
+    #b3e6f4 6px 10px
+  );
+}
+.token-sale dl {
+  margin: 18px 0;
+}
+.token-sale dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid #a1c5d218;
+}
+.token-sale dt {
+  font-size: 14px;
+  color: var(--tk-muted);
+}
+.token-sale dd {
+  margin: 0;
+  font-weight: 600;
+  font-size: 14px;
+  text-align: right;
+}
+.token-primary {
+  min-height: 46px;
+  padding: 12px 16px;
+  border: 1px solid #138bff;
+  border-radius: 8px;
+  color: #fff;
+  background: var(--tk-accent);
+  font-weight: 700;
+  width: 100%;
+}
+.token-primary:hover {
+  filter: brightness(1.1);
+}
+.token-info-note {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--tk-muted);
+  margin-bottom: 0;
+}
+.token-overview-note {
+  position: relative;
+  min-height: 220px;
+  padding: 26px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 100% 100%, #286489, #103548 70%);
+}
+.token-eyebrow {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #8eb8cc;
+}
+.token-overview-note h2 {
+  max-width: 230px;
+  font-size: 29px;
+  letter-spacing: -0.7px;
+  line-height: 1.2;
+  position: relative;
+  z-index: 1;
+}
+.token-overview-note p {
+  max-width: 240px;
+  color: #a5c5d4;
+  font-size: 14px;
+  line-height: 1.7;
+  position: relative;
+  z-index: 1;
+}
+.token-overview-coin {
+  position: absolute;
+  right: -20px;
+  bottom: -60px;
+  width: 210px;
+  height: 210px;
+  display: grid;
+  place-items: center;
+  font-style: italic;
+  font-weight: 900;
+  font-size: 140px;
+  color: #bddff022;
+  border: 10px double #a3d5ec22;
+  border-radius: 50%;
+  transform: rotate(-20deg);
+}
+.token-wallet {
+  padding: 24px;
+  min-width: 0;
+  scroll-margin-top: 24px;
+}
+.token-wallet__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.token-wallet__header h2 {
+  font-size: 22px;
+  margin: 7px 0;
+}
+.token-wallet__header h2 > span {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  padding: 4px 6px;
+  background: #235367;
+  color: #b1dcf0;
+  border-radius: 4px;
+  vertical-align: middle;
+}
+.token-wallet__balance {
+  padding: 24px 0 18px;
+  border-bottom: 1px solid #9dc4d020;
+  display: grid;
+  gap: 7px;
+}
+.token-wallet__balance > span {
+  color: var(--tk-muted);
+  font-size: 13px;
+}
+.token-wallet__balance > strong {
+  font-size: 39px;
+  letter-spacing: -1px;
+}
+.token-wallet__balance > small {
+  color: #8aafc0;
+  font-size: 11px;
+}
+.token-assets {
+  padding: 8px 0;
+}
+.token-assets > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 0;
+}
+.token-assets > div > div {
+  display: grid;
+  gap: 5px;
+}
+.token-assets strong {
+  font-size: 13px;
+}
+.token-assets small {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  color: #96b9cb;
+  margin-top: 3px;
+}
+.token-assets b {
+  margin-left: auto;
+  text-align: right;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.token-usdt {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: #20997f;
+  border-radius: 50%;
+  font-size: 25px;
+  color: #e8fff7;
+}
+.token-wallet__actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.token-wallet__actions button {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 1px solid #31677e;
+  border-radius: 8px;
+  background: #1b4b61;
+  color: #e5f4fc;
+  font-size: 13px;
+}
+.token-wallet__actions button:first-child {
+  background: #087cf4;
+  border-color: #138bff;
+}
+.token-wallet__actions span {
+  font-size: 20px;
+}
+.token-wallet-id {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11px;
+  margin-top: 16px;
+  color: var(--tk-muted);
+}
+.token-wallet-id button {
+  border: 0;
+  background: transparent;
+  color: #91ceff;
+  font-size: 11px;
+  min-height: 30px;
+}
+.token-wallet-status {
+  font-size: 11px;
+  line-height: 1.6;
+  color: #85b0c1;
+  margin: 5px 0 18px;
+}
+.token-history-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid #a1c5d220;
+  padding-top: 18px;
+}
+.token-history-heading h3 {
+  font-size: 15px;
+  margin: 0;
+}
+.token-history-heading select {
+  max-width: 135px;
+  background: #0d2d3c;
+  color: #abcbd9;
+  border: 1px solid #2c576c;
+  border-radius: 5px;
+  padding: 6px;
+  font-size: 11px;
+}
+.token-history-empty {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 28px 8px 15px;
+}
+.token-history-empty > span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #1c485c;
+  color: #7eb6cf;
+  font-size: 24px;
+}
+.token-history-empty strong {
+  font-size: 14px;
+  font-weight: 500;
+}
+.token-history-empty p {
+  font-size: 12px;
+  color: #8dafbf;
+  margin: 0;
+}
+.token-transactions {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+  max-height: 300px;
+  overflow: auto;
+}
+.token-transactions li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 0;
+  border-bottom: 1px solid #9dc4d014;
+}
+.token-tx-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  background: #1e5065;
+  color: #9ed9ec;
+  font-size: 20px;
+}
+.token-transactions li > div {
+  min-width: 0;
+}
+.token-transactions strong {
+  display: block;
+  font-size: 12px;
+}
+.token-transactions small {
+  display: block;
+  color: #8fb5c6;
+  font-size: 10px;
+  font-weight: 400;
+  margin-top: 4px;
+}
+.token-transactions time {
+  font-size: 10px;
+  color: #86a7b8;
+  display: block;
+  margin-top: 5px;
+}
+.token-transactions b {
+  margin-left: auto;
+  font-size: 12px;
+  text-align: right;
+  max-width: 45%;
+  overflow-wrap: anywhere;
+}
+.token-reset {
+  border: 0;
+  background: none;
+  color: #89aebf;
+  padding: 12px 0 0;
+  font-size: 11px;
+}
+.token-reset-confirm {
+  background: #0c2c3b;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.token-reset-confirm button {
+  min-height: 32px;
+  border: 1px solid #38667d;
+  background: #1e5067;
+  border-radius: 5px;
+  color: #dceff8;
+  margin: 0 8px 0 0;
+  padding: 6px 10px;
+}
+.token-section-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 32px 0 22px;
+}
+.token-section-tabs button {
+  min-height: 40px;
+  padding: 10px 18px;
+  border: 1px solid #245267;
+  border-radius: 6px;
+  background: #123444;
+  color: #a4c5d5;
+  font-weight: 700;
+  font-size: 13px;
+}
+.token-section-tabs button[aria-selected="true"] {
+  background: #1b526c;
+  color: #fff;
+  border-color: #2b6c8b;
+}
+.token-chart {
+  padding: 22px 20px 14px;
+}
+.token-chart > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+}
+.token-chart > header strong {
+  font-size: 30px;
+  letter-spacing: -1px;
+}
+.token-chart > header small {
+  display: block;
+  color: #80b7bf;
+  font-size: 13px;
+  margin-top: 6px;
+}
+.token-chart__ranges {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.token-chart__ranges button {
+  min-height: 29px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #a1bdcd;
+  font-size: 11px;
+}
+.token-chart__ranges button[aria-pressed="true"] {
+  color: #e8f6fb;
+  background: #235369;
+}
+.token-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 10px;
+  overflow: visible;
+}
+.token-chart > p {
+  font-size: 10px;
+  color: #86a9ba;
+  margin: 0;
+  text-align: right;
+}
+.token-stat-rows {
+  margin-top: 10px;
+  padding: 0 22px;
+}
+.token-stat-rows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 0;
+  font-size: 14px;
+}
+.token-stat-rows > div + div {
+  border-top: 1px solid #91b4c220;
+}
+.token-stat-rows span {
+  color: var(--tk-muted);
+}
+.token-activity-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 20px;
+}
+.token-activity {
+  padding: 22px;
+  min-width: 0;
+}
+.token-activity > header {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+.token-page h2 {
+  font-size: 21px;
+}
+.token-activity h2 {
+  margin: 0 0 7px;
+}
+.token-activity header p {
+  font-size: 12px;
+  color: #95b7c8;
+  line-height: 1.6;
+  max-width: 260px;
+  margin: 0;
+}
+.token-activity__symbol {
+  font-size: 43px;
+  color: #79bddc;
+}
+.token-activity > span {
+  font-size: 12px;
+  color: #92b6c7;
+}
+.token-activity > strong {
+  display: block;
+  font-size: 29px;
+  margin: 10px 0 24px;
+}
+.token-activity > strong small {
+  font-size: 14px;
+  color: #8bb1c4;
+}
+.token-activity h3 {
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+.token-table-scroll {
+  overflow: auto;
+}
+.token-page table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.token-page th {
+  text-align: left;
+  font-weight: 400;
+  font-size: 11px;
+  color: #82a9bb;
+  padding: 0 12px 12px 0;
+}
+.token-page td {
+  padding: 13px 12px 13px 0;
+  border-top: 1px solid #96c2d218;
+}
+.token-page td:last-child,
+.token-page th:last-child {
+  text-align: right;
+  padding-right: 0;
+}
+.token-participants {
+  padding: 22px;
+  margin-top: 20px;
+}
+.token-participants h2 {
+  margin: 0 0 23px;
+}
+.token-participants h2 span {
+  font-size: 10px;
+  color: #8db3c7;
+  font-weight: 400;
+  margin-left: 10px;
+}
+.token-participants td small {
+  font-size: 10px;
+  color: #8db3c7;
+}
+.token-participants > button {
+  width: 100%;
+  min-height: 40px;
+  border: 0;
+  border-radius: 6px;
+  background: #1a485e;
+  color: #d5ebf6;
+  font-size: 12px;
+  margin-top: 14px;
+}
+.token-resources,
+.token-faq {
+  margin-top: 32px;
+}
+.token-resources > div {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.token-resources button {
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  padding: 18px 10px;
+  border: 1px solid #28566d;
+  border-radius: 8px;
+  background: #153d50;
+  color: #deeff6;
+  font-size: 13px;
+}
+.token-resources button > span {
+  font-size: 26px;
+  color: #91c7e0;
+}
+.token-resources button small {
+  font-size: 10px;
+  color: #8aafc3;
+}
+.token-faq details {
+  border-bottom: 1px solid #285064;
+  padding: 0 3px;
+}
+.token-faq summary {
+  cursor: pointer;
+  padding: 19px 24px 19px 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.token-faq details p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #9dbdcc;
+  margin: 0 0 20px;
+  max-width: 800px;
+}
+.token-page__footer {
+  font-size: 11px;
+  color: #81a2b4;
+  text-align: center;
+  line-height: 1.7;
+  padding-top: 36px;
+}
+.token-utilities {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.token-utilities article {
+  min-height: 225px;
+  padding: 22px 18px;
+  border: 1px solid #415a86;
+  border-radius: 10px;
+  background: radial-gradient(ellipse at bottom right, #43558e, #242f58);
+  text-align: center;
+}
+.token-utilities article:nth-child(2) {
+  background: radial-gradient(ellipse at bottom, #366d91, #183b60);
+}
+.token-utilities article:nth-child(3) {
+  background: radial-gradient(ellipse at bottom, #705341, #3b334c);
+}
+.token-utilities article:nth-child(4) {
+  background: radial-gradient(ellipse at bottom, #337b79, #1d4252);
+}
+.token-utilities article > span {
+  font-size: 44px;
+  display: block;
+  color: #b4e5fa;
+  margin-bottom: 15px;
+}
+.token-utilities small {
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: #abc8dd;
+}
+.token-utilities h3 {
+  font-size: 17px;
+  margin: 12px 0;
+}
+.token-utilities p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #bdccde;
+  margin: 0;
+}
+.token-allocation {
+  padding: 26px;
+}
+.token-allocation__title h2 {
+  margin: 0 0 6px;
+}
+.token-allocation__title p {
+  font-size: 13px;
+  color: #8fb4c7;
+}
+.token-allocation__body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 30px;
+}
+.token-allocation svg {
+  width: 100%;
+  max-width: 300px;
+  margin: auto;
+}
+.token-allocation ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.token-allocation li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  font-size: 13px;
+  border-bottom: 1px solid #91b9c51a;
+}
+.token-allocation li > span {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+.token-allocation li strong {
+  font-weight: 400;
+  color: #b9d3e0;
+}
+.token-allocation li b {
+  margin-left: auto;
+}
+.token-modal-backdrop {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  background: #030b14bc;
+  backdrop-filter: blur(5px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.token-modal {
+  background: #103446;
+  border: 1px solid #38677d;
+  border-radius: 14px;
+  padding: 26px;
+  width: min(440px, 100%);
+  max-height: 90dvh;
+  overflow: auto;
+  box-shadow: 0 24px 90px #0006;
+}
+.token-modal > header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+.token-modal > header small {
+  font-size: 9px;
+  letter-spacing: 1.4px;
+  color: #8ab5cb;
+}
+.token-modal h2 {
+  font-size: 22px;
+  margin: 6px 0;
+}
+.token-modal header button {
+  width: 34px;
+  height: 34px;
+  background: #1b4b62;
+  border: 1px solid #36647a;
+  border-radius: 8px;
+  color: #d4ebf6;
+  font-size: 22px;
+}
+.token-modal form {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+}
+.token-modal label {
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  color: #aacbdc;
+}
+.token-modal input,
+.token-modal select {
+  width: 100%;
+  min-height: 46px;
+  background: #092631;
+  border: 1px solid #315e73;
+  color: #e1f1fa;
+  border-radius: 7px;
+  padding: 11px 12px;
+}
+.token-modal label small {
+  font-size: 11px;
+  line-height: 1.6;
+  color: #83acbf;
+}
+.token-available {
+  font-size: 12px;
+  color: #8eb8cb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.token-available button {
+  padding: 4px 7px;
+  border: 0;
+  background: #24566c;
+  color: #b8dff1;
+  border-radius: 4px;
+  font-size: 10px;
+}
+.token-swap-estimate {
+  display: grid;
+  gap: 8px;
+  background: #0a2a3a;
+  padding: 15px;
+  border: 1px solid #2a5268;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #8db6cb;
+}
+.token-swap-estimate strong {
+  font-size: 20px;
+  color: #cdeafa;
+  overflow-wrap: anywhere;
+}
+.token-swap-estimate small {
+  font-size: 10px;
+  line-height: 1.6;
+}
+.token-error {
+  color: #ffabb9;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+@media (max-width: 950px) {
+  .token-page {
+    padding: 30px 22px;
+  }
+  .token-top-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+  .token-wallet,
+  .token-sale {
+    padding: 20px;
+  }
+  .token-wallet__actions {
+    gap: 5px;
+  }
+  .token-wallet__actions button {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .token-utilities {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .token-chart > header strong {
+    font-size: 26px;
+  }
+  .token-market-strip {
+    gap: 16px;
+  }
+}
+@media (max-width: 700px) {
+  .token-page {
+    padding: 25px 16px 35px;
+  }
+  .token-top-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .token-overview-note {
+    display: none;
+  }
+  .token-title h1 {
+    font-size: 24px;
+  }
+  .token-coin {
+    width: 39px;
+    height: 39px;
+    font-size: 23px;
+  }
+  .token-demo-badge {
+    font-size: 9px;
+  }
+  .token-page__heading {
+    gap: 12px;
+    margin-bottom: 17px;
+  }
+  .token-market-strip {
+    gap: 10px 20px;
+    margin-bottom: 22px;
+  }
+  .token-market-strip > span:first-child {
+    width: 100%;
+  }
+  .token-market-strip small,
+  .token-market-strip b {
+    font-size: 12px;
+  }
+  .token-sale h2 {
+    font-size: 29px;
+  }
+  .token-wallet__balance > strong {
+    font-size: 36px;
+  }
+  .token-wallet__actions button {
+    font-size: 13px;
+  }
+  .token-activity-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .token-chart {
+    padding: 18px 12px 12px;
+  }
+  .token-chart > header {
+    flex-direction: column;
+    gap: 16px;
+    padding: 0 4px;
+  }
+  .token-chart > header strong {
+    font-size: 25px;
+  }
+  .token-chart__ranges {
+    width: 100%;
+    gap: 5px;
+  }
+  .token-chart__ranges button {
+    min-height: 34px;
+    flex: 1;
+  }
+  .token-chart svg {
+    margin-top: 18px;
+    min-height: 160px;
+  }
+  .token-chart > p {
+    font-size: 9px;
+  }
+  .token-section-tabs {
+    margin-top: 26px;
+  }
+  .token-resources > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .token-utilities article {
+    padding: 20px 12px;
+    min-height: 230px;
+  }
+  .token-utilities h3 {
+    font-size: 16px;
+  }
+  .token-allocation {
+    padding: 20px;
+  }
+  .token-allocation__body {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .token-allocation svg {
+    max-width: 240px;
+  }
+  .token-allocation li {
+    font-size: 13px;
+  }
+  .token-modal {
+    padding: 22px 18px;
+  }
+  .token-modal-backdrop {
+    padding: 14px;
+  }
+  .token-faq summary {
+    font-size: 14px;
+  }
+  .token-faq details p {
+    font-size: 13px;
+  }
+  .token-transactions b {
+    font-size: 11px;
+  }
+  .token-wallet-status {
+    font-size: 11px;
+  }
+  .token-page table {
+    font-size: 12px;
+  }
+  .token-page__footer {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .token-page * {
+    scroll-behavior: auto !important;
+  }
+}

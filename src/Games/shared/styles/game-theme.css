@@ -332,9 +332,53 @@ main.reference-games-root {
   }
 }
 
-.reference-games-root .rg-game-header h1 {color:#c2e4f4;}
-.reference-games-root .yg-primary,.reference-games-root .rg-bet-action {color:#fff;background:#0965df;border-color:#0876f0;}
-.reference-games-root .rg-bet-action.is-cashout {background:#f1c85e;color:#241d09;}
-.reference-games-root .rg-bet-action.is-queued {background:#17526a;color:#e8f4f7;}
-.reference-games-root .game-sound-controls button {color:#c1e5f5;}
-.reference-games-root .crypto-controls button.crypto-controls__start,.reference-games-root .penalty-game button.penalty-game__bet-button {background:#0965df;color:#fff;border-color:#0876f0;}
+.reference-games-root .rg-game-header h1 {
+  color: #c2e4f4;
+}
+.reference-games-root .yg-primary,
+.reference-games-root .rg-bet-action {
+  color: #fff;
+  background: #0965df;
+  border-color: #0876f0;
+}
+.reference-games-root .rg-bet-action.is-cashout {
+  background: #f1c85e;
+  color: #241d09;
+}
+.reference-games-root .rg-bet-action.is-queued {
+  background: #17526a;
+  color: #e8f4f7;
+}
+.reference-games-root .game-sound-controls button {
+  color: #c1e5f5;
+}
+.reference-games-root .crypto-controls button.crypto-controls__start,
+.reference-games-root .penalty-game button.penalty-game__bet-button {
+  background: #0965df;
+  color: #fff;
+  border-color: #0876f0;
+}
+@media (min-width: 1060px) {
+  .reference-games-root
+    .rg-controls--single
+    .yg-controls
+    > :is(
+      .yg-stake,
+      .extra-field,
+      .yg-primary,
+      .extra-secondary,
+      .coin-choices
+    ) {
+    flex: 0 0 auto;
+  }
+  .reference-games-root .rg-controls--single .yg-controls > .yg-primary {
+    width: 100%;
+  }
+  .reference-games-root
+    .rg-controls--single
+    .yg-controls
+    > .extra-field
+    select {
+    height: 44px;
+  }
+}

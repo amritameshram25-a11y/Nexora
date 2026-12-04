@@ -2,8 +2,8 @@ import { gameSound } from "../../../shared/audio/sound-engine.js";
 import { useRef, useState } from "react";
 import { useDemoRound } from "../../../shared/hooks/useDemoRound.js";
 import { mineMultiplier, minePositions } from "../../../shared/game-rules.js";
-export function useMines() {
-  const engine = useDemoRound("mines");
+export function useMines(gameId = "mines") {
+  const engine = useDemoRound(gameId);
   const board = useRef(null);
   const [round, setRound] = useState({
     phase: "ready",

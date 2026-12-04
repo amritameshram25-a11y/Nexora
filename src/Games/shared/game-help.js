@@ -1,4 +1,25 @@
 export const gameHelp = {
+  aviator: [
+    "Place one or two demo bets during the countdown. The plane starts at the lower-left runway and climbs with the multiplier.",
+    "Cash out before the plane flies away. Automatic cashout and bounded autobet use the same flight engine as Crash.",
+    "The demo has a maximum 12× crash point; it does not reproduce the provider’s payout distribution.",
+  ],
+  "speed-cash": [
+    "Place a Blue or Orange car bet during the countdown. Each car has its own crash point and cashout.",
+    "An optional auto cashout target settles only if it is strictly below that car’s crash point.",
+    "The third panel predicts the last car running and pays 1.94× including stake. Ties return that stake. This is a local demo with custom odds.",
+    "Manual bets only. Cancel during the countdown; navigation refunds unresolved demo reservations.",
+  ],
+  "crypto-mines": [
+    "Choose a risk level, place a demo stake and open hidden cells.",
+    "Up increases the multiplier; Down reduces it; Burn ends the round with a lost stake.",
+    "Collect after at least one cell. Enhanced cells have stronger effects. The risk details disclose exact local demo composition and factors.",
+  ],
+  "mines-classic": [
+    "Choose the number of mines on a five-by-five board and start a demo round.",
+    "Reveal gems to raise your multiplier. A mine loses the stake.",
+    "Cash out after a safe tile, or clear every safe tile to collect automatically.",
+  ],
   "instant-double": [
     "Choose red or black, set a virtual-credit stake and press Double.",
     "An independent demo draw returns red (48%), black (48%) or zero (4%).",

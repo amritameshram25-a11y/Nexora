@@ -1,0 +1,165 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --font-ui:
+    "Inter", "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto,
+    sans-serif;
+  --text-primary: #eef1f3;
+  --text-secondary: #a9afb6;
+}
+html {
+  font-size: 16px;
+}
+body {
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.app-shell,
+.app-shell * {
+  font-family: var(--font-ui) !important;
+}
+.app-shell h1 {
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.app-shell h2 {
+  font-size: clamp(24px, 3.5vw, 36px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+.app-shell h3 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.app-shell p {
+  font-weight: 400;
+  line-height: 1.5;
+}
+.app-shell :is(button, label, input, select) {
+  font-size: 14px;
+  line-height: 1.4;
+}
+.app-shell button,
+.app-shell label {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.app-shell
+  :is(
+    .yg-muted,
+    .token-faq p,
+    .token-overview-note p,
+    .game-details__description p
+  ) {
+  font-size: 16px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.app-shell
+  :is(
+    .rg-toolbar-balance,
+    .rg-bet-stake,
+    .rg-bet-return,
+    .rg-bet-factor,
+    .token-wallet__balance strong,
+    .event-odds,
+    .odd-value,
+    .aviator-readout strong,
+    .crash-readout strong,
+    .jet-readout strong,
+    .speed-readout strong
+  ) {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+/* Compact identities and controls use the same font at game-interface sizes. */
+.app-shell .rg-game-header h1 {
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  font-style: normal;
+}
+.app-shell .rg-game-header h1 > span {
+  font-size: 8px;
+}
+.app-shell .rg-controls h2,
+.app-shell .speed-bet-panel h2 {
+  font-size: 20px;
+  line-height: 1.3;
+}
+.app-shell .rg-controls .yg-muted {
+  font-size: 14px;
+  line-height: 1.6;
+}
+.app-shell
+  :is(
+    .rg-help-button,
+    .rg-toolbar-balance,
+    .rg-mobile-tabs button,
+    .rg-bet-action
+  ) {
+  font-size: 14px;
+}
+.app-shell .rg-bet-action small {
+  font-size: 11px;
+  letter-spacing: 0;
+}
+.app-shell .rg-auto-row > label {
+  font-size: 12px;
+  letter-spacing: 0;
+}
+.app-shell .rg-quick-stakes button {
+  font-size: 12px;
+}
+.app-shell .token-wallet__header h2,
+.app-shell .token-history-heading h3 {
+  font-size: 20px;
+}
+.app-shell .token-panel h2 {
+  font-size: 24px;
+}
+.app-shell .token-sale h2 {
+  font-size: 30px;
+}
+.app-shell .token-chart__ranges button {
+  font-size: 12px;
+}
+.app-shell .token-modal h2 {
+  font-size: 24px;
+}
+@media (max-width: 760px) {
+  .app-shell .rg-game-header h1 {
+    font-size: 18px;
+  }
+  .app-shell .rg-toolbar-balance {
+    font-size: 12px;
+  }
+  .app-shell .rg-help-button {
+    font-size: 12px;
+  }
+  .app-shell .rg-controls h2 {
+    font-size: 20px;
+  }
+  .app-shell .token-title h1 {
+    font-size: 32px;
+  }
+  .app-shell .token-title h1 small {
+    font-size: 12px;
+  }
+  .app-shell .token-modal h2 {
+    font-size: 23px;
+  }
+}
+@media (max-width: 360px) {
+  .app-shell .rg-game-header h1 {
+    font-size: 15px;
+  }
+  .app-shell .rg-toolbar-balance {
+    font-size: 11px;
+  }
+}

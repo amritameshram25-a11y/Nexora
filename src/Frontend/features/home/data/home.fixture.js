@@ -118,6 +118,10 @@ export const homeFixture = {
     "Instant Double",
     "Penalty",
     "Towers Climb",
+    "Aviator",
+    "Crypto Mines",
+    "Mines Classic",
+    "Speed & Cash",
     "Blackjack",
     "Speed",
   ].map((name, index) => ({

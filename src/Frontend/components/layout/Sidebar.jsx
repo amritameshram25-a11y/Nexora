@@ -88,13 +88,13 @@ function Sidebar({ collapsed, onToggle }) {
           </span>
         </Link>
 
-        <Link className="sidebar__token" to="/#token">
+        <Link className="sidebar__token" to="/about-token">
           <span className="sidebar__token-mark" aria-hidden="true">
-            1N
+            N
           </span>
           <span className="sidebar__token-copy">
             <span>
-              Nexora Token <span className="sidebar__token-symbol">(Nex)</span>
+              Nexora Token <span className="sidebar__token-symbol">(NEX)</span>
             </span>
             <small>
               USDT 0.03687274{" "}

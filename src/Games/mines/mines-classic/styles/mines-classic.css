@@ -1,0 +1,98 @@
+.classic-stage {
+  width: 100%;
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  background: radial-gradient(ellipse at center, #163f50, #09222c);
+  color: #ecf8ff;
+}
+.classic-stage__heading {
+  text-align: center;
+  margin-bottom: 22px;
+}
+.classic-stage__heading > span {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #82aebf;
+}
+.classic-stage__heading h2 {
+  font-size: 28px;
+  margin: 8px;
+}
+.classic-stage__heading b {
+  color: #58b8ed;
+}
+.classic-stage__heading strong {
+  font-size: 30px;
+  color: #80d0fa;
+}
+.classic-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  width: min(360px, 100%);
+}
+.classic-grid button {
+  aspect-ratio: 1;
+  border: 1px solid #33708a;
+  border-bottom: 5px solid #102d3d;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #24576a, #163b4b);
+  color: #63d0ef;
+  font-size: 32px;
+  box-shadow: inset 0 1px #ffffff12;
+}
+.classic-grid button > span {
+  display: block;
+  width: 15px;
+  height: 15px;
+  margin: auto;
+  border: 1px solid #5a93a766;
+  border-radius: 4px;
+  transform: rotate(45deg);
+}
+.classic-grid button.is-gem {
+  background: #1f596c;
+  border-color: #48b6d1;
+  color: #80edff;
+}
+.classic-grid button.is-mine {
+  background: #5a2736;
+  border-color: #e77483;
+  color: #ff9aa5;
+}
+.classic-stage p {
+  font-size: 12px;
+  color: #91b6c6;
+  text-align: center;
+  margin-top: 22px;
+}
+.reference-games-root .classic-grid button:disabled {
+  opacity: 1;
+}
+.classic-grid button.is-unpicked {
+  opacity: 0.4 !important;
+}
+@media (max-width: 760px) {
+  .classic-stage {
+    min-height: 390px;
+    padding: 20px 14px;
+  }
+  .classic-grid {
+    gap: 7px;
+    max-width: 290px;
+  }
+  .classic-grid button {
+    font-size: 26px;
+    border-radius: 7px;
+  }
+  .classic-stage__heading {
+    margin-bottom: 14px;
+  }
+  .classic-stage__heading h2 {
+    font-size: 22px;
+  }
+}

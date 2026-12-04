@@ -64,4 +64,15 @@ npm run build
 npm run dev
 ```
 
-The tests cover audio gating, mute/persistence, volume, visibility, voice cleanup/limits, every relative import and all eleven game routes. Browser checks are still needed for visual and perceptual audio review.
+The current tests cover the new token wallet, Crypto Mines rules, racing snapshots, Aviator flight coordinates, imports and all fifteen routes. Original sound controls are reused; audible sound review should also be done on your device.
+
+## Token and four-game update
+
+- `crash/aviator`: shared flight engine, separate plane SVG, path function and stage styles. The plane starts at the bottom left, climbs continuously, then flies off when the round ends. Two independently settled panels, auto cashout and bounded autobet are inherited from the flight engine.
+- `crash/speed-cash`: independent Blue/Orange crash points, manual and target cashout, winner prediction at 1.94×, cancellation during countdown, round history and refunds of unresolved reservations on navigation. Manual bets only; exact provider odds are not asserted.
+- `mines/crypto-mines`: separate state hook and pure engine. Green up/red down/burn cells, three disclosed grid compositions, enhanced cells and cashout. Local demo factors are disclosed in the controls.
+- `mines/mines-classic`: classic 5×5 board using the shared mine logic with a separate game ID/history. Changes to that logic remain reusable across both board variants.
+
+The four routes use the existing sound controls and virtual-credit wallet. No provider code, logos, audio recordings, real-money transactions or live multiplayer is bundled. Some reference previews were unavailable (Crypto Mines returned 404 and Mines Classic had no free mode), so the demos are reference-inspired rather than verified exact reproductions.
+
+The token wallet is in `Frontend/features/token`, separate from game credits. It supports local-only demo deposits/withdrawals/swaps and a bounded local history. Connect a server-owned ledger and verified project metadata before any real financial use.

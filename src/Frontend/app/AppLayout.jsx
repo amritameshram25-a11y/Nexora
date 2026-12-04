@@ -35,7 +35,10 @@ function SidebarDrawer() {
 
 export default function AppLayout() {
   const { pathname, hash, key } = useLocation();
-  const casinoActive = pathname === "/casino" || pathname.startsWith("/games/");
+  const casinoActive =
+    pathname === "/casino" ||
+    pathname === "/about-token" ||
+    pathname.startsWith("/games/");
 
   useEffect(() => {
     const game = playableGames.find(
@@ -43,13 +46,15 @@ export default function AppLayout() {
     );
     document.title = game
       ? `Nexora | ${game.name} Demo`
-      : pathname === "/sports"
-        ? "Nexora | Sports"
-        : pathname === "/casino"
-          ? "Nexora | Casino Lobby"
-          : pathname === "/"
-            ? "Nexora | Home"
-            : "Nexora | Page not found";
+      : pathname === "/about-token"
+        ? "Nexora | Token Wallet"
+        : pathname === "/sports"
+          ? "Nexora | Sports"
+          : pathname === "/casino"
+            ? "Nexora | Casino Lobby"
+            : pathname === "/"
+              ? "Nexora | Home"
+              : "Nexora | Page not found";
     const frame = requestAnimationFrame(() => {
       const anchor = hash && document.getElementById(hash.slice(1));
       if (anchor) anchor.scrollIntoView();

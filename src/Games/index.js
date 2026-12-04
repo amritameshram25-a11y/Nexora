@@ -12,3 +12,8 @@ export { default as InstantDouble } from "./instant/instant-double/InstantDouble
 export { default as CryptoMerge } from "./puzzle/crypto-merge/CryptoMerge.jsx";
 export { default as Penalty } from "./penalty/PenaltyGame.jsx";
 export { default as TowersClimb } from "./mines/towers-climb/TowersClimb.jsx";
+
+export { default as Aviator } from "./crash/aviator/Aviator.jsx";
+export { default as SpeedCash } from "./crash/speed-cash/SpeedCash.jsx";
+export { default as CryptoMines } from "./mines/crypto-mines/CryptoMines.jsx";
+export { default as MinesClassic } from "./mines/mines-classic/MinesClassic.jsx";

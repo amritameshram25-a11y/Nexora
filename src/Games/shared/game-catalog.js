@@ -1,4 +1,8 @@
 export const playableGames = [
+  { slug: "aviator", name: "Aviator", category: "crash" },
+  { slug: "speed-cash", name: "Speed & Cash", category: "crash" },
+  { slug: "crypto-mines", name: "Crypto Mines", category: "mines" },
+  { slug: "mines-classic", name: "Mines Classic", category: "mines" },
   { slug: "lucky-jet", name: "Lucky Jet", category: "crash" },
   { slug: "coin-flip", name: "Coin Flip", category: "instant" },
   { slug: "limbo", name: "Limbo", category: "instant" },
@@ -17,6 +21,9 @@ export function getGameRoute(game) {
       .toLowerCase()
       .replace(/[^a-z0-9]/g, "");
   const aliases = {
+    avaitor: "aviator",
+    speedncash: "speedcash",
+    mines1win: "minesclassic",
     dicegame: "dice",
     towerclimb: "towersclimb",
     towers: "towersclimb",

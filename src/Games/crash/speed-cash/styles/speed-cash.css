@@ -1,0 +1,345 @@
+.speed-stage {
+  position: relative;
+  min-height: 500px;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #090e17;
+  color: white;
+}
+.speed-stage__brand {
+  position: absolute;
+  z-index: 2;
+  top: 18px;
+  left: 22px;
+  font-style: italic;
+}
+.speed-stage__brand b {
+  font-size: 25px;
+  color: #ff8726;
+}
+.speed-stage__brand b span {
+  color: #4486ff;
+}
+.speed-stage__brand i {
+  font-size: 15px;
+  color: white;
+}
+.speed-stage__brand small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #a0a6bd;
+  margin-top: 4px;
+}
+.speed-lanes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100%;
+  min-height: 500px;
+}
+.speed-lane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 80px;
+  background: radial-gradient(ellipse at bottom, #10245f44, transparent 75%);
+}
+.speed-lane--orange {
+  background: radial-gradient(ellipse at bottom, #76381244, transparent 75%);
+}
+.speed-lane:first-child {
+  border-right: 4px dashed #ffffff26;
+}
+.speed-lane:before {
+  content: "";
+  position: absolute;
+  inset: 0 10%;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 65px,
+    #ffffff07 65px 100px
+  );
+  background-size: 100% 200px;
+}
+.is-racing .speed-lane:before {
+  animation: race-road 0.5s linear infinite;
+}
+.speed-readout {
+  position: absolute;
+  top: 95px;
+  text-align: center;
+  color: #4c85ff;
+}
+.speed-lane--orange .speed-readout {
+  color: #ff8d39;
+}
+.speed-readout small {
+  font-size: 10px;
+  letter-spacing: 3px;
+  display: block;
+}
+.speed-readout strong {
+  font-size: clamp(35px, 4vw, 65px);
+  font-weight: 900;
+}
+.speed-car-position {
+  position: relative;
+  transition: transform 0.1s linear;
+  margin-top: 90px;
+}
+.race-car {
+  width: 105px;
+  height: 200px;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 0 18px #215ef03b);
+}
+.speed-exhaust {
+  position: absolute;
+  top: 90%;
+  left: 20%;
+  width: 60%;
+  height: 65px;
+  background: linear-gradient(#f02452aa, transparent);
+  filter: blur(8px);
+}
+.speed-busted {
+  text-align: center;
+  color: #ff993f;
+  min-height: 170px;
+  display: grid;
+  align-content: center;
+  gap: 10px;
+}
+.speed-busted span {
+  font-size: 85px;
+}
+.speed-busted strong {
+  font-size: 24px;
+}
+.speed-countdown {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: #0a1018c9;
+  text-align: center;
+  padding: 20px;
+}
+.speed-countdown strong {
+  font-size: 90px;
+  color: #9cc8ff;
+}
+.speed-countdown small {
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+.speed-countdown > span {
+  font-size: 13px;
+  color: #9aafc7;
+}
+.speed-winner {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-weight: 900;
+  color: #b9d8ff;
+  letter-spacing: 3px;
+}
+.speed-bet-panel {
+  border: 1px solid #2a3c58;
+  background: #101f30;
+  border-radius: 10px;
+  padding: 13px;
+}
+.speed-bet-panel h2 {
+  font-size: 16px;
+  margin: 0 0 13px;
+}
+.speed-bet-panel h2 small {
+  color: #77a8fc;
+}
+.speed-auto {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  flex-wrap: wrap;
+  color: #a9bfd7;
+}
+.speed-auto > input[type="number"] {
+  width: 65px;
+  padding: 6px;
+  color: #d9ecff;
+  background: #0b1826;
+  border: 1px solid #2d4965;
+  border-radius: 6px;
+}
+.speed-bet-panel .yg-stake {
+  margin-top: 12px;
+}
+.speed-bet-panel .yg-primary {
+  width: 100%;
+  margin-top: 12px;
+  min-height: 44px;
+}
+.speed-bet-panel p {
+  font-size: 12px;
+  color: #ffb0bd;
+  margin: 8px 0 0;
+}
+.speed-bet-panel > small {
+  display: block;
+  font-size: 11px;
+  color: #9bb1c9;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+.speed-choice {
+  display: flex;
+  gap: 7px;
+}
+.speed-choice button {
+  flex: 1;
+  min-height: 36px;
+  background: #142c45;
+  border: 1px solid #37516d;
+  color: #9fbedc;
+  border-radius: 6px;
+  text-transform: capitalize;
+}
+.speed-choice button[aria-pressed="true"] {
+  background: #215587;
+  color: white;
+  border-color: #6197e1;
+}
+.reference-games-root .rg-room--speed-cash .rg-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.reference-games-root .speed-bet-panel--orange .yg-primary {
+  background: #ee822b;
+  border-color: #ffb167;
+}
+.reference-games-root .rg-room--speed-cash .rg-stage {
+  min-height: 540px;
+}
+@keyframes race-road {
+  to {
+    background-position: 0 -200px;
+  }
+}
+@media (max-width: 760px) {
+  .speed-stage,
+  .speed-lanes {
+    min-height: 390px;
+  }
+  .reference-games-root .rg-room--speed-cash .rg-stage {
+    min-height: 390px;
+  }
+  .speed-stage__brand b {
+    font-size: 21px;
+  }
+  .speed-readout {
+    top: 86px;
+  }
+  .speed-readout strong {
+    font-size: 36px;
+  }
+  .race-car {
+    width: 78px;
+    height: 150px;
+  }
+  .speed-car-position {
+    margin-top: 100px;
+  }
+  .speed-busted span {
+    font-size: 60px;
+  }
+  .speed-busted strong {
+    font-size: 17px;
+  }
+  .speed-busted {
+    min-height: 150px;
+  }
+  .speed-countdown strong {
+    font-size: 70px;
+  }
+  .speed-bet-panel {
+    padding: 14px;
+  }
+  .speed-bet-panel .yg-stake-row input {
+    width: 100%;
+    min-width: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-racing .speed-lane:before {
+    animation: none;
+  }
+  .speed-car-position {
+    transition: none;
+  }
+}
+@media (min-width: 1060px) {
+  .reference-games-root .rg-room.rg-room--speed-cash {
+    grid-template-columns: 250px minmax(0, 1fr);
+    grid-template-rows: 66px 50px 24px 440px auto;
+  }
+  .reference-games-root .rg-room--speed-cash .rg-bets {
+    grid-column: 1;
+    grid-row: 2/6;
+    border-right: 1px solid var(--game-line);
+    border-left: 0;
+  }
+  .reference-games-root .rg-room--speed-cash .rg-stage {
+    grid-column: 2;
+    grid-row: 4;
+    min-height: 440px;
+  }
+  .reference-games-root .rg-room--speed-cash .rg-controls {
+    grid-column: 2;
+    grid-row: 5;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    border-right: 0;
+    border-top: 1px solid var(--game-line);
+    padding: 12px;
+  }
+  .reference-games-root .rg-room--speed-cash .rg-chat {
+    grid-row: 6;
+  }
+  .reference-games-root .rg-room--speed-cash .speed-stage,
+  .reference-games-root .rg-room--speed-cash .speed-lanes {
+    min-height: 440px;
+  }
+  .reference-games-root .rg-room--speed-cash .speed-bet-panel {
+    padding: 12px;
+  }
+  .reference-games-root .rg-room--speed-cash .speed-bet-panel .yg-stake label {
+    font-size: 12px;
+  }
+  .reference-games-root .rg-room--speed-cash .speed-bet-panel h2 {
+    font-size: 15px;
+  }
+  .reference-games-root .rg-room--speed-cash .speed-bet-panel .yg-presets {
+    display: none;
+  }
+  .reference-games-root .rg-room--speed-cash .speed-car-position {
+    margin-top: 80px;
+  }
+  .reference-games-root .rg-room--speed-cash .race-car {
+    height: 170px;
+    width: 90px;
+  }
+}

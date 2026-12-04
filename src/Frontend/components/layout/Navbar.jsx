@@ -7,6 +7,7 @@ const links = [
   { label: "Casino", to: "/casino" },
   { label: "Free money", to: "/#free-money", section: true },
   { label: "Sports", to: "/sports" },
+  { label: "Wallet", to: "/about-token" },
 ];
 
 function Navbar() {
@@ -38,9 +39,13 @@ function Navbar() {
               >
                 <span className="nav-icon" aria-hidden="true">
                   {
-                    { Home: "⌂", Casino: "✿", "Free money": "＄", Sports: "◉" }[
-                      label
-                    ]
+                    {
+                      Home: "⌂",
+                      Casino: "✿",
+                      "Free money": "＄",
+                      Sports: "◉",
+                      Wallet: "▣",
+                    }[label]
                   }
                 </span>
                 {label}

@@ -1,3 +1,4 @@
+import TokenPage from "../features/token/TokenPage.jsx";
 import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
 import AppLayout from "./AppLayout.jsx";
 import HomePage from "../features/home/HomePage.jsx";
@@ -16,6 +17,10 @@ import {
   CryptoMerge,
   Penalty,
   TowersClimb,
+  Aviator,
+  SpeedCash,
+  CryptoMines,
+  MinesClassic,
 } from "../../Games/index.js";
 import NotFound from "./NotFound.jsx";
 import "../../Games/shared/styles/game-theme.css";
@@ -32,6 +37,11 @@ export default function App() {
         <Route index element={<HomePage />} />
         <Route path="casino" element={<CasinoLobby />} />
         <Route path="sports" element={<Sports />} />
+        <Route path="about-token" element={<TokenPage />} />
+        <Route
+          path="wallet"
+          element={<Navigate to="/about-token#token-wallet" replace />}
+        />
         <Route path="games" element={<DemoGamesLayout />}>
           <Route index element={<Navigate to="lucky-jet" replace />} />
           <Route path="lucky-jet" element={<LuckyJet />} />
@@ -40,6 +50,10 @@ export default function App() {
           <Route path="crash" element={<Crash />} />
           <Route path="lucky-road" element={<LuckyRoad />} />
           <Route path="mines" element={<Mines />} />
+          <Route path="aviator" element={<Aviator />} />
+          <Route path="speed-cash" element={<SpeedCash />} />
+          <Route path="crypto-mines" element={<CryptoMines />} />
+          <Route path="mines-classic" element={<MinesClassic />} />
           <Route path="dice" element={<GamePage Component={Dice} />} />
           <Route
             path="instant-double"
