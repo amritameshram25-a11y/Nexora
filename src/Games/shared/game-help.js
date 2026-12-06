@@ -1,4 +1,14 @@
 export const gameHelp = {
+  "mummyland-treasures": [
+    "Choose a 1–100 credit base bet. Matching symbols across three or more consecutive reels from the left pay by ways.",
+    "Wins cascade and open adjacent stone cells. Three scarabs trigger five free spins with doubled wins. Bonus demo costs 50 times the base bet.",
+    "See Paytable & rules for the complete local demo factors and limits. Maximum total return is 2,500 times the base bet.",
+  ],
+  "777-coins": [
+    "Choose a 1–100 credit bet. Three matching symbols on any of five fixed paylines pay; 7 substitutes for regular symbols.",
+    "Two coins plus Collect trigger Hold & Collect. New coins reset three respins. The feature ends at twelve respins or a full board.",
+    "See Paytable & rules for all local demo factors. Maximum total return is 2,500 times the bet.",
+  ],
   aviator: [
     "Place one or two demo bets during the countdown. The plane starts at the lower-left runway and climbs with the multiplier.",
     "Cash out before the plane flies away. Automatic cashout and bounded autobet use the same flight engine as Crash.",

@@ -1,0 +1,1249 @@
+.slot-loader,
+.slot-game {
+  --slot-gold: #edc375;
+  --slot-deep: #251722;
+  color: #faecd3;
+  border: 1px solid #614d3d;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #211723;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  isolation: isolate;
+}
+.slot-loader {
+  min-height: 660px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 20px;
+  text-align: center;
+}
+.slot-loader > * {
+  position: relative;
+  z-index: 1;
+}
+.slot-loader:before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: #100e1c77;
+}
+.slot-studio {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: #d1b586;
+}
+.slot-loader__emblem {
+  width: 140px;
+  height: 140px;
+  margin: 28px 0 12px;
+  filter: drop-shadow(0 0 24px #edc37566);
+  animation: slot-emblem 4s ease-in-out infinite;
+}
+.slot-loader__title {
+  color: #ffe1a3 !important;
+  text-shadow:
+    0 3px #5a2d1f,
+    0 5px 20px #0009;
+  font-size: clamp(34px, 5vw, 65px) !important;
+  max-width: 700px;
+  margin: 8px 0 12px;
+}
+.slot-loader > p {
+  font-size: 15px;
+  color: #d3bca3;
+}
+.slot-load-track {
+  width: min(300px, 80%);
+  height: 6px;
+  border-radius: 8px;
+  border: 1px solid #9c7748;
+  background: #160e18;
+  margin: 25px 0 12px;
+  overflow: hidden;
+}
+.slot-load-track > span {
+  height: 100%;
+  display: block;
+  background: linear-gradient(90deg, #a46a27, #ffdfa0);
+  transition: width 0.3s;
+}
+.slot-loader > small {
+  font-size: 11px;
+  color: #ae9682;
+}
+.slot-enter {
+  display: block;
+  min-height: 46px;
+  padding: 12px 24px;
+  background: linear-gradient(#ffdf9d, #b98239);
+  border: 1px solid #ffe7b0;
+  border-bottom: 4px solid #795026;
+  color: #3b241b;
+  border-radius: 9px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.slot-enter:disabled {
+  filter: grayscale(0.7);
+  opacity: 0.5;
+  cursor: wait;
+}
+.slot-loader .slot-enter {
+  min-width: 220px;
+  margin-top: 24px;
+}
+.slot-text-button {
+  padding: 10px 15px;
+  background: none;
+  border: 0;
+  color: #c3b29d;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 12px;
+}
+.slot-loader > footer {
+  font-size: 10px;
+  color: #a38f81;
+  margin-top: 32px;
+}
+.slot-loader__light {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: #eab75a14;
+  filter: blur(45px);
+}
+.slot-game {
+  min-height: 660px;
+  padding-bottom: 0;
+}
+.slot-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 46px;
+  padding: 8px 20px;
+  background: #130f1bc9;
+  border-bottom: 1px solid #d9b77725;
+  font-size: 12px;
+  color: #a69783;
+}
+.slot-topbar > a {
+  color: #d9c9b3;
+  text-decoration: none;
+  font-size: 12px;
+}
+.slot-topbar > span {
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+.slot-topbar b {
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: #eccf96;
+  border: 1px solid #937749;
+  border-radius: 3px;
+  padding: 2px 4px;
+}
+.slot-topbar > div {
+  display: flex;
+  gap: 6px;
+}
+.slot-topbar button {
+  border: 1px solid #7e644a;
+  background: #2a2024;
+  color: #dec5a4;
+  border-radius: 6px;
+  width: 30px;
+  height: 29px;
+  cursor: pointer;
+  font-size: 16px !important;
+}
+.slot-masthead {
+  text-align: center;
+  padding: 14px 15px 10px;
+}
+.slot-game-title {
+  font-size: clamp(28px, 4vw, 51px) !important;
+  line-height: 1.03 !important;
+  text-transform: uppercase;
+  font-weight: 800 !important;
+  letter-spacing: -1.5px !important;
+  margin: 0;
+  color: #ffdd90 !important;
+  text-shadow:
+    0 3px #582f24,
+    0 5px #1b1020,
+    0 8px 18px #0008;
+}
+.slot-masthead > span {
+  display: block;
+  margin-top: 8px;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #c6a37c;
+}
+.slot-playfield {
+  position: relative;
+  display: grid;
+  grid-template-columns: 160px minmax(0, 540px) 160px;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  padding: 8px 25px 0;
+}
+.slot-theme--coins .slot-playfield {
+  grid-template-columns: minmax(0, 530px);
+  padding-top: 15px;
+}
+.slot-reels-area {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+.slot-reel-frame {
+  position: relative;
+  padding: 13px;
+  border: 5px solid #9f6d36;
+  border-radius: 15px;
+  background: linear-gradient(
+    135deg,
+    #ffdf8d,
+    #795122 30%,
+    #efc87a 48%,
+    #69451f 75%,
+    #d7a55a
+  );
+  box-shadow:
+    0 0 0 2px #e2b86d,
+    0 0 0 7px #251b27,
+    0 12px 35px #0009,
+    inset 0 0 0 3px #452b25;
+}
+.slot-reel-frame--temple {
+  padding: 9px;
+  border-color: #916a3c;
+  border-radius: 9px;
+  background: linear-gradient(#d3ae6a, #6b4c35);
+}
+.slot-board {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: 4px;
+  background: #211725;
+  box-shadow: 0 0 0 3px #2b1c24;
+  padding: 4px;
+}
+.slot-reel {
+  aspect-ratio: 1 / var(--rows);
+  min-width: 0;
+  overflow: hidden;
+  background: #32232e;
+}
+.slot-reel__strip {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.slot-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  min-width: 0;
+  background: radial-gradient(ellipse at center, #69503b99, #2f222d);
+  border: 1px solid #b38c5033;
+  overflow: hidden;
+}
+.slot-symbol {
+  display: block;
+  width: 90%;
+  height: 90%;
+  overflow: visible;
+  filter: drop-shadow(0 3px 2px #08050b88);
+}
+.slot-cell--stone {
+  background: #554135;
+  border-color: #806448;
+}
+.slot-cell--stone .slot-symbol {
+  width: 100%;
+  height: 100%;
+  filter: none;
+}
+.slot-cell.is-winning {
+  animation: slot-cell-win 0.7s ease-in-out infinite;
+  z-index: 2;
+  box-shadow:
+    inset 0 0 0 2px #ffef9e,
+    0 0 15px #ffdb79aa;
+}
+.slot-cell__spark {
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #fff4b7;
+  box-shadow: 0 0 15px #fff0a955;
+  border-radius: 10px;
+  pointer-events: none;
+}
+.slot-round-message {
+  padding: 13px 5px;
+  text-align: center;
+  min-height: 45px;
+  color: #ffdc90;
+  text-shadow: 0 1px #371b20;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.slot-board:not(.is-spinning) .slot-reel .slot-cell:not(.slot-cell--stone) {
+  animation: slot-symbol-drop 0.4s ease-out both;
+  animation-delay: var(--reel-delay);
+}
+.slot-board:not(.is-spinning) .slot-cell.is-winning {
+  animation: slot-cell-win 0.7s ease-in-out infinite;
+}
+.slot-board.is-spinning .slot-cell:not(.slot-cell--stone) .slot-symbol {
+  animation: slot-symbol-roll 0.16s linear infinite;
+  filter: blur(1.5px);
+}
+.slot-reel--rolling .slot-reel__strip {
+  animation: slot-reel-scroll 0.2s linear infinite;
+  filter: blur(2px);
+}
+.slot-reel--rolling .slot-symbol {
+  animation: none !important;
+  filter: none !important;
+}
+.is-turbo .slot-reel--rolling .slot-reel__strip {
+  animation-duration: 0.1s;
+}
+.slot-guardian {
+  position: absolute;
+  left: -7px;
+  bottom: 0;
+  height: 490px;
+  width: 215px;
+  z-index: 0;
+  filter: drop-shadow(0 0 20px #9e66ce25);
+  pointer-events: none;
+}
+.slot-side-bonus,
+.slot-side-feature {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+.slot-side-bonus {
+  padding-top: 140px;
+}
+.slot-side-bonus > span:first-child,
+.slot-side-feature > span:first-child {
+  font-size: 11px;
+  letter-spacing: 2px;
+  line-height: 1.6;
+  color: #e8cf9e;
+  text-shadow: 0 2px #221925;
+}
+.slot-side-bonus > button {
+  width: 155px;
+  min-height: 106px;
+  border: 3px solid #d6aa63;
+  border-radius: 14px;
+  background: linear-gradient(#7b3950, #391e33);
+  color: #f8db9c;
+  font-size: 12px;
+  cursor: pointer;
+  box-shadow:
+    0 5px #201725,
+    0 0 20px #0005;
+}
+.slot-side-bonus > button strong {
+  font-size: 24px;
+  display: block;
+  margin-top: 7px;
+  color: #ffe4ad;
+  font-variant-numeric: tabular-nums;
+}
+.slot-side-bonus > button small {
+  font-size: 10px;
+  display: block;
+  color: #bba17f;
+  margin-top: 5px;
+}
+.slot-side-bonus button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.slot-side-feature label {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  cursor: pointer;
+  padding: 18px 12px;
+  border: 2px solid #97763f;
+  border-radius: 12px;
+  background: #3b292cbd;
+  color: #c6af8f;
+}
+.slot-side-feature label input {
+  accent-color: #dba555;
+  width: 20px;
+  height: 20px;
+}
+.slot-side-feature label.is-on {
+  background: #63472bd9;
+  border-color: #f4ce7c;
+  color: #ffe5b1;
+}
+.slot-side-feature label strong {
+  font-size: 14px;
+}
+.slot-side-feature label small {
+  font-size: 10px;
+  line-height: 1.5;
+}
+.slot-feature-seal {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 5px double #a07e4c;
+  display: grid;
+  place-content: center;
+  gap: 4px;
+  color: #e8c888;
+  background: #281f2c99;
+  font-size: 26px;
+  font-weight: 800;
+}
+.slot-feature-seal small {
+  font-size: 7px;
+  letter-spacing: 1px;
+  font-weight: 400;
+}
+.slot-theme--coins .slot-masthead {
+  padding-top: 18px;
+}
+.slot-theme--coins .slot-game-title {
+  font-size: 54px !important;
+  letter-spacing: -2px !important;
+}
+.slot-theme--coins .slot-board {
+  background: #e9dccb;
+  gap: 3px;
+  padding: 0;
+}
+.slot-theme--coins .slot-cell {
+  background: linear-gradient(#fff9ec, #e4d8c7 48%, #fdf8ef);
+  border: 0;
+  border-bottom: 1px solid #bca68d66;
+}
+.slot-theme--coins .slot-reel {
+  background: #e4dac8;
+}
+.slot-theme--coins .slot-symbol {
+  width: 84%;
+  height: 84%;
+  filter: drop-shadow(0 4px 2px #46311c55);
+}
+.slot-theme--coins .slot-round-message {
+  font-size: 15px;
+}
+.slot-theme--coins .slot-cell.is-winning {
+  background: #fff4bb;
+}
+.slot-jackpots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 760px;
+  padding: 0 20px;
+  margin: 8px auto 0;
+}
+.slot-jackpots > div {
+  background: linear-gradient(#51162a, #270f20);
+  border: 2px solid #a3773d;
+  border-radius: 12px;
+  padding: 7px 10px;
+  text-align: center;
+  box-shadow: inset 0 0 0 2px #251023;
+}
+.slot-jackpots small {
+  font-size: 11px;
+  letter-spacing: 1px;
+  font-weight: 800;
+  color: #9d7ede;
+}
+.slot-jackpots > div:first-child small {
+  color: #f0c660;
+}
+.slot-jackpots > div:nth-child(2) small {
+  color: #fa8c95;
+}
+.slot-jackpots > div:nth-child(3) small {
+  color: #70c0e5;
+}
+.slot-jackpots strong {
+  display: block;
+  font-size: 23px;
+  color: #ffe2a4;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.slot-payline-markers {
+  position: absolute;
+  left: -22px;
+  top: 10%;
+  bottom: 10%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #ddb86a;
+}
+.slot-payline-markers span {
+  width: 17px;
+  height: 17px;
+  font-size: 10px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #bb8b4b;
+  border-radius: 50%;
+  background: #4c192b;
+}
+.slot-control-deck {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.1fr auto auto;
+  align-items: center;
+  gap: 22px;
+  margin: 0;
+  padding: 17px 28px;
+  background: linear-gradient(#28232b, #14121c);
+  border-top: 2px solid #b69052;
+  border-bottom: 1px solid #80643f;
+  box-shadow: 0 -4px 18px #0005;
+}
+.slot-meter {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.slot-meter > span,
+.slot-bet-control > label {
+  font-size: 10px !important;
+  letter-spacing: 1.8px !important;
+  font-weight: 500;
+  color: #c5b08a;
+}
+.slot-meter strong {
+  font-size: 27px;
+  font-weight: 700;
+  color: #fff0c9;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.slot-meter--win strong {
+  color: #f7cf66;
+}
+.slot-meter small {
+  font-size: 8px;
+  color: #8f8292;
+  letter-spacing: 1px;
+}
+.slot-bet-control {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.slot-bet-control > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #110f18;
+  border: 1px solid #77623e;
+  border-radius: 7px;
+  padding: 3px;
+}
+.slot-bet-control input {
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+  min-width: 0;
+  max-width: 90px;
+  border: 0;
+  background: transparent;
+  text-align: center;
+  color: #fff0c9;
+  font-size: 19px !important;
+  font-weight: 700;
+  padding: 4px 0;
+  appearance: textfield;
+}
+.slot-bet-control input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.slot-bet-control button {
+  width: 27px;
+  height: 27px;
+  padding: 0;
+  border: 1px solid #6e5b3e;
+  border-radius: 5px;
+  background: #34303a;
+  color: #ead4a5;
+  font-size: 21px !important;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.slot-bet-control > small {
+  font-size: 10px;
+  color: #998b8e;
+}
+.slot-spin-tools {
+  display: grid;
+  gap: 6px;
+}
+.slot-spin-tools button {
+  font-size: 11px !important;
+  min-height: 28px;
+  background: #332d37;
+  color: #c8b699;
+  border: 1px solid #766345;
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 3px 10px;
+}
+.slot-spin-tools button.is-selected {
+  color: #ffe3a7;
+  border-color: #e8c471;
+  background: #5c472d;
+}
+.slot-spin {
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  border: 5px solid #e7bf73;
+  outline: 2px solid #82613a;
+  outline-offset: 2px;
+  background: radial-gradient(circle at 40% 30%, #ffe8ab, #bf8838 60%, #71441e);
+  box-shadow:
+    inset 0 0 0 2px #fff0bd,
+    0 5px 10px #0008;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: #4a2d20;
+  cursor: pointer;
+}
+.slot-spin svg {
+  width: 42px;
+  height: 42px;
+}
+.slot-spin span {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+.slot-spin.is-spinning svg {
+  animation: slot-reel-turn 1s linear infinite;
+}
+.slot-spin:hover {
+  filter: brightness(1.12);
+}
+.slot-bottom-tools {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 11px 25px;
+  background: #17131dcc;
+}
+.slot-bottom-tools button {
+  background: none;
+  color: #c8b390;
+  border: 0;
+  font-size: 11px !important;
+  cursor: pointer;
+  padding: 3px 0;
+}
+.slot-bottom-tools > span {
+  margin-left: auto;
+  font-size: 9px;
+  color: #94838a;
+  text-align: right;
+}
+.slot-error {
+  margin: 0;
+  background: #3e1c29;
+  color: #ffb5c5;
+  font-size: 13px;
+  padding: 12px 20px;
+}
+.slot-game button:disabled,
+.slot-game input:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.slot-game button:focus-visible,
+.slot-loader button:focus-visible,
+.slot-game input:focus-visible {
+  outline: 2px solid #ffe39e;
+  outline-offset: 3px;
+}
+.slot-dialog {
+  color: #eee1c9;
+  background: #241b29;
+  border: 1px solid #ad8651;
+  border-radius: 14px;
+  padding: 22px;
+  width: min(850px, 92vw);
+  max-height: 88dvh;
+  overflow: auto;
+}
+.slot-dialog::backdrop {
+  background: #090510c9;
+  backdrop-filter: blur(4px);
+}
+.slot-dialog > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid #8b6d433d;
+  padding-bottom: 16px;
+  margin-bottom: 15px;
+}
+.slot-dialog header strong {
+  font-size: 18px;
+}
+.slot-dialog header button {
+  width: 33px;
+  height: 33px;
+  border-radius: 6px;
+  border: 1px solid #7f6344;
+  background: #372b35;
+  color: #e1c89b;
+  font-size: 22px !important;
+  cursor: pointer;
+}
+.slot-rules > p,
+.slot-rules li,
+.slot-dialog > p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #b9aaac;
+}
+.slot-rules li {
+  margin-bottom: 10px;
+}
+.slot-paytable {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 20px 0;
+}
+.slot-paytable article {
+  background: #19151e;
+  border: 1px solid #765d3e;
+  border-radius: 10px;
+  padding: 12px 8px;
+  text-align: center;
+}
+.slot-paytable svg {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 8px;
+}
+.slot-paytable strong {
+  display: block;
+  font-size: 12px;
+  text-transform: capitalize;
+  color: #e1c99e;
+}
+.slot-paytable span {
+  display: block;
+  font-size: 10px;
+  color: #9e8c93;
+  margin-top: 6px;
+}
+.slot-dialog--small {
+  width: min(420px, 92vw);
+}
+.slot-dialog--small label {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0;
+  color: #e1c99e;
+}
+.slot-dialog select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #866943;
+  border-radius: 7px;
+  color: #e9d0a5;
+  background: #18141f;
+}
+.slot-dialog--small .slot-enter {
+  width: 100%;
+}
+.slot-dialog--history .bet-activity {
+  background: #1b1824;
+  color: #efe8dd;
+}
+.slot-bonus-confirm {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  background: #0c0614bd;
+  backdrop-filter: blur(5px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.slot-bonus-confirm > section {
+  padding: 25px;
+  background: #2b1e30;
+  border: 1px solid #a47c45;
+  border-radius: 14px;
+  width: min(420px, 100%);
+  text-align: center;
+}
+.slot-bonus-confirm h2 {
+  color: #ffe1a2;
+}
+.slot-bonus-confirm p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #c5b3b1;
+}
+.slot-bonus-confirm .slot-enter {
+  width: 100%;
+}
+.slot-game:fullscreen {
+  overflow: auto;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+@keyframes slot-emblem {
+  50% {
+    transform: translateY(-7px) rotate(-3deg);
+  }
+}
+@keyframes slot-symbol-roll {
+  0% {
+    transform: translateY(-70%);
+  }
+  100% {
+    transform: translateY(70%);
+  }
+}
+@keyframes slot-reel-scroll {
+  to {
+    transform: translateY(-50%);
+  }
+}
+@keyframes slot-reel-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes slot-cell-win {
+  50% {
+    filter: brightness(1.4);
+    box-shadow:
+      inset 0 0 0 2px #fff5b8,
+      0 0 17px #ffde7a;
+  }
+}
+@keyframes slot-symbol-drop {
+  from {
+    transform: translateY(-18%);
+    opacity: 0.3;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@media (max-width: 1100px) {
+  .slot-playfield {
+    grid-template-columns: 120px minmax(0, 470px) 120px;
+    gap: 18px;
+    padding-inline: 20px;
+  }
+  .slot-side-bonus > button {
+    width: 125px;
+  }
+  .slot-side-bonus > button strong {
+    font-size: 21px;
+  }
+  .slot-side-feature label {
+    padding: 14px 6px;
+  }
+  .slot-side-feature label strong {
+    font-size: 11px;
+  }
+  .slot-guardian {
+    display: none;
+  }
+  .slot-control-deck {
+    gap: 15px;
+    padding-inline: 22px;
+  }
+  .slot-meter strong {
+    font-size: 23px;
+  }
+  .slot-spin {
+    width: 76px;
+    height: 76px;
+  }
+  .slot-bet-control input {
+    font-size: 17px !important;
+  }
+}
+@media (max-width: 760px) {
+  .slot-game,
+  .slot-loader {
+    border-radius: 10px;
+  }
+  .slot-loader {
+    min-height: 570px;
+  }
+  .slot-loader__emblem {
+    width: 120px;
+    height: 120px;
+  }
+  .slot-loader__title {
+    font-size: 38px !important;
+  }
+  .slot-loader > p {
+    font-size: 13px;
+    max-width: 270px;
+  }
+  .slot-loader > footer {
+    font-size: 9px;
+    max-width: 260px;
+    line-height: 1.7;
+  }
+  .slot-topbar {
+    padding: 8px 12px;
+    min-height: 42px;
+    gap: 8px;
+  }
+  .slot-topbar > span {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+  .slot-topbar > a {
+    font-size: 11px;
+  }
+  .slot-topbar button {
+    width: 27px;
+    height: 27px;
+    font-size: 14px !important;
+  }
+  .slot-topbar > div {
+    gap: 4px;
+  }
+  .slot-masthead {
+    padding: 20px 10px 14px;
+  }
+  .slot-game-title {
+    font-size: 30px !important;
+    letter-spacing: -1px !important;
+  }
+  .slot-masthead > span {
+    font-size: 7px;
+    letter-spacing: 1.7px;
+  }
+  .slot-playfield {
+    grid-template-columns: 1fr 1fr;
+    padding: 0 15px;
+    gap: 10px;
+  }
+  .slot-reels-area {
+    grid-column: 1/-1;
+    grid-row: 1;
+    max-width: 480px;
+    justify-self: center;
+    width: 100%;
+  }
+  .slot-side-bonus,
+  .slot-side-feature {
+    padding: 0;
+    grid-row: 2;
+    display: block;
+    margin: 0 0 12px;
+  }
+  .slot-side-bonus > span,
+  .slot-side-feature > span {
+    display: none !important;
+  }
+  .slot-side-bonus > button {
+    width: 100%;
+    min-height: 64px;
+    border-width: 2px;
+    border-radius: 8px;
+    font-size: 10px;
+  }
+  .slot-side-bonus > button strong {
+    display: inline;
+    font-size: 16px;
+    margin-left: 8px;
+  }
+  .slot-side-bonus > button small {
+    font-size: 8px;
+    margin-top: 4px;
+  }
+  .slot-side-feature label {
+    padding: 9px 6px;
+    grid-template-columns: auto 1fr;
+    gap: 4px;
+    min-height: 64px;
+    justify-items: start;
+    text-align: left;
+    border-radius: 8px;
+  }
+  .slot-side-feature label input {
+    grid-row: 1/3;
+    width: 16px;
+    height: 16px;
+    align-self: center;
+    margin-right: 4px;
+  }
+  .slot-side-feature label strong {
+    font-size: 11px;
+    align-self: end;
+  }
+  .slot-side-feature label small {
+    font-size: 8px;
+  }
+  .slot-guardian {
+    display: none;
+  }
+  .slot-reel-frame {
+    border-width: 3px;
+    padding: 8px;
+    box-shadow:
+      0 0 0 1px #e2b86d,
+      0 0 0 4px #251b27,
+      0 10px 20px #0007;
+  }
+  .slot-reel-frame--temple {
+    padding: 5px;
+    border-radius: 6px;
+  }
+  .slot-board {
+    gap: 2px;
+    padding: 2px;
+  }
+  .slot-round-message {
+    font-size: 10px;
+    min-height: 40px;
+    padding: 11px 3px;
+  }
+  .slot-control-deck {
+    grid-template-columns: 1fr 1fr auto;
+    gap: 12px 10px;
+    padding: 16px 14px;
+  }
+  .slot-meter strong {
+    font-size: 20px;
+  }
+  .slot-meter > span {
+    font-size: 8px;
+  }
+  .slot-meter small {
+    font-size: 7px;
+    letter-spacing: 0.5px;
+  }
+  .slot-meter--win {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .slot-bet-control {
+    grid-column: 1/3;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: auto minmax(100px, 1fr);
+    align-items: center;
+    gap: 4px 10px;
+  }
+  .slot-bet-control > div {
+    grid-column: 2;
+    grid-row: 1/3;
+    justify-content: space-between;
+  }
+  .slot-bet-control input {
+    max-width: 100%;
+    font-size: 17px !important;
+  }
+  .slot-bet-control > label {
+    font-size: 9px !important;
+  }
+  .slot-bet-control > small {
+    font-size: 8px;
+  }
+  .slot-spin-tools {
+    grid-column: 3;
+    grid-row: 2;
+    display: flex;
+    gap: 5px;
+  }
+  .slot-spin-tools button {
+    font-size: 9px !important;
+    padding: 4px 7px;
+    min-height: 30px;
+  }
+  .slot-spin {
+    grid-column: 3;
+    grid-row: 1;
+    width: 62px;
+    height: 62px;
+    border-width: 4px;
+    margin: 0 auto;
+  }
+  .slot-spin svg {
+    width: 31px;
+    height: 31px;
+  }
+  .slot-spin span {
+    font-size: 7px;
+  }
+  .slot-bottom-tools {
+    gap: 12px;
+    padding: 10px 12px;
+    flex-wrap: wrap;
+  }
+  .slot-bottom-tools button {
+    font-size: 10px !important;
+  }
+  .slot-bottom-tools > span {
+    font-size: 8px;
+    margin-left: 0;
+    width: 100%;
+    text-align: left;
+  }
+  .slot-theme--coins .slot-game-title {
+    font-size: 43px !important;
+  }
+  .slot-theme--coins .slot-masthead {
+    padding-bottom: 12px;
+  }
+  .slot-jackpots {
+    gap: 6px;
+    padding-inline: 14px;
+  }
+  .slot-jackpots > div {
+    padding: 7px 3px;
+    border-width: 1px;
+    border-radius: 7px;
+  }
+  .slot-jackpots small {
+    font-size: 8px;
+    letter-spacing: 0.6px;
+  }
+  .slot-jackpots strong {
+    font-size: 14px;
+  }
+  .slot-theme--coins .slot-playfield {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px 22px 0;
+  }
+  .slot-theme--coins .slot-reels-area {
+    max-width: 370px;
+  }
+  .slot-theme--coins .slot-round-message {
+    font-size: 11px;
+  }
+  .slot-payline-markers {
+    left: -15px;
+  }
+  .slot-payline-markers span {
+    width: 12px;
+    height: 12px;
+    font-size: 7px;
+  }
+  .slot-dialog {
+    padding: 18px 14px;
+    width: 94vw;
+    max-height: 90dvh;
+  }
+  .slot-dialog header strong {
+    font-size: 14px;
+  }
+  .slot-rules > p,
+  .slot-rules li {
+    font-size: 12px;
+  }
+  .slot-paytable {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .slot-paytable svg {
+    width: 65px;
+    height: 65px;
+  }
+  .slot-bonus-confirm {
+    padding: 15px;
+  }
+  .slot-bonus-confirm > section {
+    padding: 20px;
+  }
+  .slot-error {
+    font-size: 12px;
+    padding: 10px 14px;
+  }
+}
+@media (max-width: 360px) {
+  .slot-game-title {
+    font-size: 26px !important;
+  }
+  .slot-meter strong {
+    font-size: 18px;
+  }
+  .slot-jackpots strong {
+    font-size: 12px;
+  }
+  .slot-spin-tools {
+    flex-direction: column;
+    gap: 3px;
+  }
+  .slot-spin-tools button {
+    min-height: 24px;
+  }
+  .slot-bet-control {
+    grid-column: 1/3;
+  }
+  .slot-topbar > span {
+    font-size: 7px;
+  }
+  .slot-side-bonus > button strong {
+    font-size: 14px;
+  }
+  .slot-control-deck {
+    column-gap: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slot-loader__emblem,
+  .slot-cell,
+  .slot-symbol,
+  .slot-reel__strip,
+  .slot-spin svg {
+    animation: none !important;
+    transition: none !important;
+  }
+  .slot-load-track > span {
+    transition: none;
+  }
+}

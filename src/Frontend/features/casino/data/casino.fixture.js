@@ -61,6 +61,8 @@ export const casinoFixture = {
           "Crypto Mines",
           "Mines Classic",
           "Speed & Cash",
+    "Mummyland Treasures",
+    "777 Coins",
           "Blackjack",
         ],
         "Nexora Games",

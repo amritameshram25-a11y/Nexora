@@ -17,3 +17,6 @@ export { default as Aviator } from "./crash/aviator/Aviator.jsx";
 export { default as SpeedCash } from "./crash/speed-cash/SpeedCash.jsx";
 export { default as CryptoMines } from "./mines/crypto-mines/CryptoMines.jsx";
 export { default as MinesClassic } from "./mines/mines-classic/MinesClassic.jsx";
+
+export { default as Mummyland } from "./slots/mummyland/Mummyland.jsx";
+export { default as Coins777 } from "./slots/coins-777/Coins777.jsx";

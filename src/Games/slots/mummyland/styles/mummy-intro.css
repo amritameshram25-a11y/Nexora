@@ -1,0 +1,268 @@
+.mummy-intro {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 4px 0 8px;
+  width: min(360px, 100%);
+}
+.mummy-intro__scene {
+  position: relative;
+  width: 280px;
+  height: 310px;
+  isolation: isolate;
+  overflow: hidden;
+}
+.mummy-intro__halo {
+  position: absolute;
+  inset: 25px 0 15px;
+  background: radial-gradient(ellipse, #f9d37c55, transparent 65%);
+  animation: mummy-halo 3s ease-in-out infinite;
+}
+.mummy-intro__tomb {
+  position: absolute;
+  inset: 16px 50px 20px;
+  border: 4px solid #b08a46;
+  border-radius: 48% 48% 12px 12px;
+  background: radial-gradient(ellipse at 50% 40%, #755188, #1a1026 70%);
+  box-shadow:
+    0 0 0 5px #30202b,
+    0 0 0 7px #896736,
+    inset 0 0 35px #f9b94b55;
+}
+.mummy-intro__figure {
+  position: absolute;
+  inset: 5px 70px 6px;
+  transform-origin: 50% 90%;
+  animation:
+    mummy-emerge 1.8s ease-out both,
+    mummy-breathe 4s 1.8s ease-in-out infinite;
+}
+.mummy-intro__figure .slot-guardian {
+  display: block !important;
+  position: static;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 10px #ebbd6680);
+}
+.mummy-intro__figure .mummy-eyes {
+  animation: mummy-eyes 3.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 5px #ffdd59);
+}
+.mummy-intro__figure .mummy-arms {
+  transform-box: fill-box;
+  transform-origin: 50% 30%;
+  animation: mummy-arms 4s 1.8s ease-in-out infinite;
+}
+.mummy-intro__door {
+  position: absolute;
+  inset: 16px 50px 20px;
+  border: 4px solid #b08a46;
+  border-radius: 48% 48% 12px 12px;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 35px, #dfb56d33 36px 38px),
+    linear-gradient(100deg, #35213c, #8c6740, #3e2943);
+  transform-origin: 0 50%;
+  animation: mummy-door 1.8s ease-in-out both;
+}
+.mummy-intro__door:after {
+  content: "☥";
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: 90px;
+  color: #f4d391;
+  text-shadow: 0 0 15px #edab4a;
+}
+.mummy-intro__dust {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.mummy-intro__dust i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  left: calc(12% + var(--particle) * 5.7%);
+  bottom: 15px;
+  background: #ffe4a0;
+  box-shadow: 0 0 7px #ffd66f;
+  border-radius: 50%;
+  animation: mummy-dust calc(3s + var(--particle) * 0.16s)
+    calc(var(--particle) * -0.47s) linear infinite;
+}
+.mummy-intro__mist {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 15px;
+  height: 45px;
+  background: radial-gradient(ellipse, #ad86c466, transparent 68%);
+  filter: blur(8px);
+  animation: mummy-mist 4s ease-in-out infinite;
+}
+.mummy-intro__floor {
+  position: absolute;
+  bottom: 9px;
+  left: 15%;
+  right: 15%;
+  height: 15px;
+  border: 1px solid #d9b46788;
+  border-radius: 50%;
+  box-shadow: 0 0 16px #edb65a66;
+}
+.mummy-intro__sound {
+  margin-top: 7px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid #d7ac6577;
+  border-radius: 30px;
+  background: #25172ac9;
+  color: #ffe3a2;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mummy-intro__sound:hover,
+.mummy-intro__sound:focus-visible {
+  background: #513447;
+  outline: 2px solid #e9c177;
+  outline-offset: 3px;
+}
+.mummy-intro__hint {
+  font-size: 10px;
+  color: #d3bca3;
+  margin-top: 8px;
+}
+.is-awakened .mummy-intro__halo {
+  background: radial-gradient(ellipse, #ffcf6d88, transparent 65%);
+}
+.slot-loader.slot-theme--egypt {
+  min-height: 850px;
+}
+.slot-theme--egypt .slot-loader__title {
+  font-size: clamp(30px, 4.5vw, 51px) !important;
+  margin-top: 4px;
+}
+@keyframes mummy-door {
+  0%,
+  15% {
+    transform: perspective(600px) rotateY(0);
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: perspective(600px) rotateY(-110deg);
+    opacity: 0;
+  }
+}
+@keyframes mummy-emerge {
+  0%,
+  20% {
+    transform: translateY(30px) scale(0.85);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+@keyframes mummy-breathe {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(1deg);
+  }
+}
+@keyframes mummy-arms {
+  0%,
+  100% {
+    transform: rotate(-2deg) translateY(0);
+  }
+  50% {
+    transform: rotate(2deg) translateY(-4px);
+  }
+}
+@keyframes mummy-eyes {
+  0%,
+  35%,
+  45%,
+  100% {
+    opacity: 1;
+  }
+  39% {
+    opacity: 0.15;
+  }
+  70% {
+    filter: drop-shadow(0 0 9px #ffdc44);
+  }
+}
+@keyframes mummy-halo {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+@keyframes mummy-dust {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(20px, -280px);
+    opacity: 0;
+  }
+}
+@keyframes mummy-mist {
+  0%,
+  100% {
+    transform: translateX(-12px) scaleX(0.9);
+  }
+  50% {
+    transform: translateX(12px) scaleX(1.15);
+  }
+}
+@media (max-width: 760px) {
+  .slot-loader.slot-theme--egypt {
+    min-height: 790px;
+    padding-top: 25px;
+  }
+  .mummy-intro__scene {
+    height: 280px;
+    width: 250px;
+  }
+  .mummy-intro__figure {
+    inset: 5px 60px 6px;
+  }
+  .mummy-intro__tomb,
+  .mummy-intro__door {
+    left: 40px;
+    right: 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mummy-intro__scene * {
+    animation: none !important;
+  }
+  .mummy-intro__door {
+    display: none;
+  }
+  .mummy-intro__figure {
+    opacity: 1;
+  }
+}

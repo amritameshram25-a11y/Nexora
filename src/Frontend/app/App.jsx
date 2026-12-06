@@ -21,6 +21,8 @@ import {
   SpeedCash,
   CryptoMines,
   MinesClassic,
+  Mummyland,
+  Coins777,
 } from "../../Games/index.js";
 import NotFound from "./NotFound.jsx";
 import "../../Games/shared/styles/game-theme.css";
@@ -50,6 +52,8 @@ export default function App() {
           <Route path="crash" element={<Crash />} />
           <Route path="lucky-road" element={<LuckyRoad />} />
           <Route path="mines" element={<Mines />} />
+          <Route path="mummyland-treasures" element={<Mummyland />} />
+          <Route path="777-coins" element={<Coins777 />} />
           <Route path="aviator" element={<Aviator />} />
           <Route path="speed-cash" element={<SpeedCash />} />
           <Route path="crypto-mines" element={<CryptoMines />} />
