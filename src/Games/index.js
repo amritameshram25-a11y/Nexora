@@ -1,3 +1,4 @@
+import { lazy } from "react";
 export { default as LuckyJet } from "./crash/lucky-jet/LuckyJet.jsx";
 export { default as CoinFlip } from "./instant/coin-flip/CoinFlip.jsx";
 export { default as DemoGamesLayout } from "./shared/DemoGamesLayout.jsx";
@@ -18,5 +19,12 @@ export { default as SpeedCash } from "./crash/speed-cash/SpeedCash.jsx";
 export { default as CryptoMines } from "./mines/crypto-mines/CryptoMines.jsx";
 export { default as MinesClassic } from "./mines/mines-classic/MinesClassic.jsx";
 
-export { default as Mummyland } from "./slots/mummyland/Mummyland.jsx";
-export { default as Coins777 } from "./slots/coins-777/Coins777.jsx";
+export const Mummyland = lazy(() => import("./slots/mummyland/Mummyland.jsx"));
+export const Coins777 = lazy(() => import("./slots/coins-777/Coins777.jsx"));
+
+export const SweetBonanza = lazy(
+  () => import("./slots/sweet-bonanza/SweetBonanza.jsx"),
+);
+export const MoneyComing = lazy(
+  () => import("./slots/money-coming/MoneyComing.jsx"),
+);

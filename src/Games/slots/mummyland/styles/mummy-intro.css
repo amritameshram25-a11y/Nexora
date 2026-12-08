@@ -266,3 +266,291 @@
     opacity: 1;
   }
 }
+.mummy-sprite {
+  background-size: 400% 200%;
+  background-repeat: no-repeat;
+  background-position: 100% 100%;
+  aspect-ratio: 1;
+}
+.mummy-intro__figure {
+  inset: 0 0 4px;
+  animation:
+    mummy-emerge 1.8s ease-out both,
+    mummy-breathe 4s 1.8s ease-in-out infinite;
+}
+.mummy-intro__figure .mummy-sprite {
+  width: 100%;
+  height: 100%;
+  animation: mummy-pose-cycle 5.6s step-end infinite;
+}
+.mummy-intro__tomb {
+  opacity: 0.7;
+}
+.mummy-intro__figure .slot-guardian {
+  filter: drop-shadow(0 9px 12px #05020a99);
+}
+.slot-playfield > .mummy-sprite {
+  height: 300px;
+  width: 300px;
+  bottom: 90px;
+  left: -30px;
+  opacity: 0.8;
+  animation: mummy-pose-cycle 8s step-end infinite;
+}
+@keyframes mummy-pose-cycle {
+  0%,
+  8% {
+    background-position: 0% 0%;
+  }
+  16% {
+    background-position: 33.3333% 0%;
+  }
+  24% {
+    background-position: 66.6667% 0%;
+  }
+  32% {
+    background-position: 100% 0%;
+  }
+  42% {
+    background-position: 0% 100%;
+  }
+  52% {
+    background-position: 33.3333% 100%;
+  }
+  64% {
+    background-position: 66.6667% 100%;
+  }
+  76%,
+  100% {
+    background-position: 100% 100%;
+  }
+}
+@media (max-width: 1400px) {
+  .slot-playfield > .mummy-sprite {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .mummy-intro__figure {
+    inset: 0 0 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mummy-intro__figure .mummy-sprite,
+  .slot-playfield > .mummy-sprite {
+    animation: none !important;
+    background-position: 100% 100%;
+  }
+}
+/* Full-viewport introduction; character has no surrounding frame. */
+.slot-loader.mummy-cinematic {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  padding: max(80px, 16dvh) 6vw 55px;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: left;
+  overflow: hidden;
+  background-position: center;
+}
+.mummy-cinematic::before {
+  z-index: 1;
+  background:
+    linear-gradient(90deg, #100b18ed, #130c1ca6 30%, transparent 65%),
+    linear-gradient(0deg, #100b18b3, transparent 35%);
+  pointer-events: none;
+}
+.mummy-cinematic > .mummy-intro {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  margin: 0;
+  pointer-events: none;
+}
+.mummy-cinematic .mummy-intro__scene {
+  position: absolute;
+  inset: 0 0 0 33%;
+  width: auto;
+  height: auto;
+  display: grid;
+  place-items: center;
+  overflow: visible;
+}
+.mummy-cinematic .mummy-intro__figure {
+  position: relative;
+  inset: auto;
+  width: min(94dvh, 900px);
+  height: auto;
+  aspect-ratio: 1;
+}
+.mummy-cinematic .mummy-intro__figure .mummy-sprite {
+  height: auto;
+  aspect-ratio: 1;
+}
+.mummy-cinematic .mummy-intro__halo {
+  inset: 10% 0;
+  background: radial-gradient(ellipse, #f9c65f44, transparent 65%);
+}
+.mummy-cinematic .mummy-intro__mist {
+  bottom: 5%;
+  height: 20%;
+  left: 0;
+  right: 0;
+}
+.mummy-cinematic .mummy-intro__dust {
+  inset: 12% 0 3%;
+}
+.mummy-cinematic .mummy-intro__sound {
+  position: absolute;
+  top: max(20px, env(safe-area-inset-top));
+  right: max(25px, env(safe-area-inset-right));
+  margin: 0;
+  min-height: 44px;
+  pointer-events: auto;
+  z-index: 3;
+}
+.mummy-cinematic .mummy-intro__hint {
+  display: none;
+}
+.mummy-cinematic > .slot-studio {
+  margin-bottom: 18px;
+  max-width: 42%;
+}
+.mummy-cinematic > .slot-loader__title {
+  max-width: 500px;
+  width: 43%;
+  font-size: clamp(36px, 5.5vw, 76px) !important;
+  margin: 0 0 16px;
+}
+.mummy-cinematic > p {
+  max-width: 330px;
+  margin: 0 0 20px;
+  line-height: 1.6;
+}
+.mummy-cinematic > .slot-load-track {
+  width: min(300px, 38vw);
+  margin: 15px 0 12px;
+}
+.mummy-cinematic > .slot-enter {
+  margin-top: 24px;
+}
+.mummy-cinematic > footer {
+  position: absolute;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  left: 6vw;
+  right: 6vw;
+  margin: 0;
+  max-width: none;
+}
+.mummy-cinematic > .mummy-cinematic__back {
+  position: absolute;
+  top: max(24px, env(safe-area-inset-top));
+  left: max(24px, env(safe-area-inset-left));
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  color: #ead7b1;
+  text-decoration: none;
+  font-size: 13px;
+  z-index: 3;
+}
+@media (max-width: 760px) {
+  .slot-loader.mummy-cinematic {
+    padding: 0 22px max(42px, env(safe-area-inset-bottom));
+    justify-content: flex-end;
+    align-items: center;
+    text-align: center;
+  }
+  .mummy-cinematic::before {
+    background: linear-gradient(
+      0deg,
+      #100b18 0%,
+      #100b18e8 15%,
+      #100b18a8 30%,
+      transparent 58%
+    );
+  }
+  .mummy-cinematic .mummy-intro__scene {
+    inset: 42px 0 190px;
+    overflow: hidden;
+  }
+  .mummy-cinematic .mummy-intro__figure {
+    width: min(114vw, 76dvh);
+    max-width: none;
+  }
+  .mummy-cinematic > .slot-studio {
+    max-width: none;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .mummy-cinematic > .slot-loader__title {
+    width: 100%;
+    max-width: 450px;
+    font-size: clamp(28px, 8vw, 38px) !important;
+    margin: 0 0 8px;
+  }
+  .mummy-cinematic > p {
+    font-size: 11px;
+    max-width: none;
+    margin: 0 0 5px;
+  }
+  .mummy-cinematic > .slot-load-track {
+    width: min(260px, 80vw);
+    margin: 12px 0 8px;
+  }
+  .mummy-cinematic > small {
+    font-size: 10px;
+  }
+  .mummy-cinematic > .slot-enter {
+    min-height: 46px;
+    margin-top: 14px;
+  }
+  .mummy-cinematic > footer {
+    left: 15px;
+    right: 15px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    font-size: 8px;
+    line-height: 1.5;
+  }
+  .mummy-cinematic .mummy-intro__sound {
+    right: 14px;
+    top: max(14px, env(safe-area-inset-top));
+    font-size: 10px;
+    padding: 7px 11px;
+  }
+  .mummy-cinematic > .mummy-cinematic__back {
+    top: max(14px, env(safe-area-inset-top));
+    left: 14px;
+    font-size: 11px;
+  }
+}
+@media (max-height: 500px) and (min-width: 600px) {
+  .slot-loader.mummy-cinematic {
+    padding: 65px 5vw 35px;
+  }
+  .mummy-cinematic > .slot-loader__title {
+    font-size: 34px !important;
+  }
+  .mummy-cinematic > p {
+    font-size: 11px;
+    margin-bottom: 4px;
+  }
+  .mummy-cinematic > .slot-studio {
+    font-size: 9px;
+    margin-bottom: 5px;
+  }
+  .mummy-cinematic > .slot-enter {
+    margin-top: 10px;
+  }
+  .mummy-cinematic > .slot-load-track {
+    margin-top: 8px;
+  }
+}

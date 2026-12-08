@@ -1,0 +1,303 @@
+.slot-art-symbol {
+  display: block;
+  position: relative;
+  width: 96%;
+  aspect-ratio: 1;
+  background-size: 400% 400%;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 3px 3px #16071744);
+}
+.slot-art-symbol b {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(13px, 2.1vw, 27px);
+  white-space: nowrap;
+  color: #fff8cd;
+  text-shadow:
+    0 2px 2px #482a02,
+    0 0 6px #2c1700;
+  font-weight: 900;
+  line-height: 1;
+}
+.art-moneyScatter b {
+  font-size: clamp(8px, 1.3vw, 17px);
+  background: #07563cd9;
+  padding: 4px;
+  border-radius: 3px;
+  top: 75%;
+}
+.slot-paytable .slot-art-symbol {
+  width: 85px;
+  margin: auto;
+}
+.slot-loader__emblem .slot-art-symbol {
+  width: 100%;
+  height: 100%;
+}
+.slot-board.is-spinning .slot-art-symbol {
+  animation: slot-symbol-roll 0.16s linear infinite;
+  filter: blur(1.8px);
+}
+.slot-reel--rolling .slot-art-symbol {
+  animation: none !important;
+  filter: none !important;
+}
+.slot-game .slot-board .slot-cell.is-winning {
+  animation: premium-symbol-win 0.8s ease-in-out infinite;
+}
+.slot-game .slot-board .slot-cell.is-winning .slot-art-symbol {
+  filter: drop-shadow(0 0 9px #ffe899);
+}
+.slot-theme--candy {
+  --slot-gold: #ffcae9;
+  background-color: #4c246f;
+  background-position: center;
+  background-size: cover;
+}
+.slot-theme--candy .slot-topbar {
+  background: #341049c9;
+  border-color: #f29dd94d;
+}
+.slot-theme--candy .slot-game-title {
+  color: #fff6e0 !important;
+  text-shadow:
+    0 3px #bd467d,
+    0 6px #672b7d,
+    0 10px 24px #3c1259;
+}
+.slot-theme--candy .slot-masthead {
+  padding-top: 22px;
+}
+.slot-theme--candy .slot-masthead > span {
+  color: #ffdfed;
+}
+.slot-theme--candy .slot-playfield {
+  grid-template-columns: 145px minmax(0, 670px) 145px;
+  gap: 20px;
+  padding-top: 15px;
+}
+.slot-theme--candy .slot-reel-frame {
+  border: 6px solid #d888c2;
+  border-radius: 20px;
+  background: linear-gradient(
+    120deg,
+    #fff2d6,
+    #ed9dbd 35%,
+    #fff6e9 50%,
+    #ba68ba 85%
+  );
+  padding: 10px;
+  box-shadow:
+    0 0 0 2px #ffe6b6,
+    0 12px 30px #34103fbb,
+    inset 0 0 0 2px #b474b4;
+}
+.slot-theme--candy .slot-board {
+  background: #6c36875e;
+  box-shadow: none;
+  gap: 0;
+  padding: 4px;
+}
+.slot-theme--candy .slot-reel {
+  background: none;
+}
+.slot-theme--candy .slot-cell {
+  border: none;
+  background: radial-gradient(ellipse, #dcc3f022, transparent);
+}
+.slot-theme--candy .slot-cell:nth-child(even) {
+  background: #e8caff0c;
+}
+.slot-theme--candy .slot-side-bonus {
+  padding-top: 0;
+}
+.slot-theme--candy .slot-side-bonus > button {
+  width: 145px;
+  background: linear-gradient(#8c358b, #4f205c);
+  border-color: #ffd8a9;
+  color: #ffeec7;
+  box-shadow: 0 0 20px #ffbae244;
+}
+.slot-theme--candy .slot-side-bonus > span:first-child {
+  color: #ffe0ec;
+}
+.slot-theme--candy .slot-control-deck {
+  background: linear-gradient(#431252ee, #30103bee);
+  border-color: #e5afc9;
+}
+.slot-theme--candy .slot-spin {
+  background: linear-gradient(#ffafd3, #c9489d);
+  border-color: #ffe5c5;
+  color: #fff6d8;
+  box-shadow:
+    0 0 0 3px #753251,
+    0 0 25px #ff95d36e;
+}
+.slot-theme--candy .slot-bottom-tools {
+  background: #2f113feb;
+}
+.slot-theme--money .slot-game-title {
+  color: #ffe3a3 !important;
+  text-shadow:
+    0 3px #71431d,
+    0 6px #052820;
+}
+.slot-theme--money .slot-playfield {
+  grid-template-columns: 145px minmax(0, 660px) 145px;
+  gap: 22px;
+}
+.slot-theme--money .slot-side-bonus {
+  padding-top: 0;
+}
+.slot-theme--money .slot-side-bonus > button {
+  width: 145px;
+  background: linear-gradient(#2f7052, #133d31);
+}
+.slot-theme--money .slot-reel {
+  background: #10362b;
+}
+.slot-theme--money .slot-board {
+  background: #0e2e24;
+  gap: 4px;
+}
+.slot-theme--money .slot-cell {
+  background: radial-gradient(ellipse, #46816580, #06271e);
+  border-color: #d7b86722;
+}
+.slot-theme--money .slot-control-deck {
+  background: linear-gradient(#153e31f5, #072a20f5);
+}
+.slot-theme--money .slot-bottom-tools {
+  background: #09271fe0;
+}
+.slot-theme--money .slot-jackpots {
+  max-width: 720px;
+}
+.slot-theme--money .slot-jackpots > div {
+  background: linear-gradient(#245d44, #0e3226);
+}
+.slot-theme--coins .slot-board {
+  background: #6c2325;
+}
+.slot-theme--coins .slot-cell {
+  background: radial-gradient(ellipse, #fff7e7, #eadfca);
+}
+.slot-theme--coins .slot-control-deck {
+  background: linear-gradient(#361520f5, #1c101cf5);
+}
+.slot-theme--coins .slot-reels-area {
+  max-width: 460px;
+  justify-self: center;
+  width: 100%;
+}
+.slot-theme--coins .slot-playfield {
+  padding-top: 12px;
+}
+@keyframes premium-symbol-win {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: inset 0 0 0 2px #fff0ae;
+  }
+  50% {
+    transform: scale(1.07);
+    box-shadow:
+      inset 0 0 0 2px #fff0ae,
+      0 0 20px #ffd875;
+    z-index: 3;
+  }
+}
+@media (max-width: 1100px) {
+  .slot-theme--candy .slot-playfield,
+  .slot-theme--money .slot-playfield {
+    grid-template-columns: 125px minmax(0, 620px);
+    gap: 18px;
+  }
+  .slot-theme--candy .slot-side-bonus > button,
+  .slot-theme--money .slot-side-bonus > button {
+    width: 120px;
+  }
+}
+@media (max-width: 760px) {
+  .slot-theme--candy .slot-playfield,
+  .slot-theme--money .slot-playfield {
+    grid-template-columns: 1fr;
+    padding: 8px 14px 0;
+    gap: 0;
+  }
+  .slot-theme--candy .slot-reels-area,
+  .slot-theme--money .slot-reels-area {
+    width: 100%;
+    max-width: 550px;
+  }
+  .slot-theme--candy .slot-side-bonus,
+  .slot-theme--money .slot-side-bonus {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 0 0 10px;
+  }
+  .slot-theme--candy .slot-side-bonus > button,
+  .slot-theme--money .slot-side-bonus > button {
+    width: 100%;
+    min-height: 48px;
+  }
+  .slot-theme--candy .slot-side-bonus > button strong,
+  .slot-theme--money .slot-side-bonus > button strong {
+    font-size: 17px;
+  }
+  .slot-theme--candy .slot-game-title {
+    font-size: 35px !important;
+  }
+  .slot-theme--money .slot-game-title {
+    font-size: 33px !important;
+  }
+  .slot-theme--candy .slot-reel-frame {
+    padding: 4px;
+    border-width: 4px;
+    border-radius: 12px;
+  }
+  .slot-theme--candy .slot-masthead > span,
+  .slot-theme--money .slot-masthead > span {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+  .slot-art-symbol b {
+    font-size: clamp(11px, 4vw, 20px);
+  }
+  .art-moneyScatter b {
+    font-size: 8px;
+  }
+  .slot-theme--candy .slot-control-deck,
+  .slot-theme--money .slot-control-deck {
+    padding-inline: 12px;
+  }
+  .slot-theme--candy .slot-board,
+  .slot-theme--money .slot-board {
+    gap: 0;
+  }
+  .slot-theme--coins .slot-reels-area {
+    max-width: 330px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slot-game .slot-board .slot-cell.is-winning,
+  .slot-board.is-spinning .slot-art-symbol {
+    animation: none !important;
+  }
+}
+.slot-bonus-dialog {
+  text-align: center;
+}
+.slot-bonus-dialog h2 {
+  color: #ffe1a2;
+}
+.slot-feature-meters strong {
+  font-size: 22px;
+}
+@media (max-width: 760px) {
+  .slot-feature-meters strong {
+    font-size: 13px;
+  }
+}

@@ -122,6 +122,8 @@ export const homeFixture = {
     "Crypto Mines",
     "Mines Classic",
     "Speed & Cash",
+    "Sweet Bonanza 2500",
+    "Money Coming 2",
     "Mummyland Treasures",
     "777 Coins",
     "Blackjack",

@@ -1,4 +1,14 @@
 export const gameHelp = {
+  "sweet-bonanza-2500": [
+    "Match 8+ identical symbols anywhere. Wins tumble away, up to five evaluated boards per spin.",
+    "Four lollipops trigger five free spins. Each board gets a 2, 3, 5 or 10× win boost. Bonus demo costs 50× base bet.",
+    "Original demo rules and a 2,500× total-return cap. Open Paytable & rules for the factors.",
+  ],
+  "money-coming-2": [
+    "Match 3+ symbols from the left on one of ten paylines. The 7 substitutes for regular symbols.",
+    "Three or more gold coins collect printed values. Three VAULT symbols trigger five free spins with doubled wins.",
+    "Bonus demo costs 50× base bet. Original demo mathematics; see Paytable & rules.",
+  ],
   "mummyland-treasures": [
     "Choose a 1–100 credit base bet. Matching symbols across three or more consecutive reels from the left pay by ways.",
     "Wins cascade and open adjacent stone cells. Three scarabs trigger five free spins with doubled wins. Bonus demo costs 50 times the base bet.",

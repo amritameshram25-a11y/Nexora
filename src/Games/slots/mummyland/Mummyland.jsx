@@ -1,12 +1,13 @@
 import SlotGame from "../shared/components/SlotGame.jsx";
 import MummyGuardian from "./components/MummyGuardian.jsx";
+import poses from "./assets/mummy-poses.webp";
 import backdrop from "./assets/temple.svg";
 const config = {
   id: "mummyland-treasures",
   name: "Mummyland Treasures",
   kind: "egypt",
   backdrop,
-  assets: [backdrop],
+  assets: [backdrop, poses],
   preview: Array.from({ length: 49 }, (_, i) => ({
     symbol:
       i % 7 < 2 || i % 7 > 4

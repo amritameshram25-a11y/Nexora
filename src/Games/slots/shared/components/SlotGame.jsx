@@ -10,6 +10,7 @@ import SlotBoard from "./SlotBoard.jsx";
 import SlotRules from "./SlotRules.jsx";
 import "../../../shared/styles/bet-history.css";
 import "../styles/slots.css";
+import "../styles/premium-slots.css";
 function SpinIcon() {
   return (
     <svg viewBox="0 0 48 48" aria-hidden="true">
@@ -33,23 +34,30 @@ export default function SlotGame({ config, Guardian }) {
     [boost, setBoost] = useState(false),
     [music, setMusic] = useState(false),
     [autoCount, setAutoCount] = useState(5),
-    [confirmation, setConfirmation] = useState(false),
     [message, setMessage] = useState("");
   const dialog = useRef(null),
     historyDialog = useRef(null),
     autoDialog = useRef(null),
-    screen = useRef(null);
+    screen = useRef(null),
+    bonusDialog = useRef(null);
   useEffect(() => {
     if (!entered || !music) return;
-    gameSound.play("slot-music");
-    const id = setInterval(() => gameSound.play("slot-music"), 2600);
+    const cue =
+      config.kind === "candy"
+        ? "candy-music"
+        : config.kind === "money"
+          ? "money-music"
+          : "slot-music";
+    gameSound.play(cue);
+    const id = setInterval(() => gameSound.play(cue), 2600);
     return () => {
       clearInterval(id);
       gameSound.stopAll();
     };
-  }, [entered, music]);
+  }, [entered, music, config.kind]);
   const locked = game.isActive || game.autoLeft > 0;
   const egypt = config.kind === "egypt";
+  const hasBonus = egypt || Boolean(config.plan);
   function enter() {
     gameSound.unlock();
     gameSound.play("click");
@@ -123,12 +131,13 @@ export default function SlotGame({ config, Guardian }) {
       <div className="slot-masthead">
         <h1 className="slot-game-title">{config.name}</h1>
         <span>
-          {egypt
-            ? "EXPANDING REELS · CASCADING WINS"
-            : "CLASSIC REELS · HOLD & COLLECT"}
+          {config.tagline ||
+            (egypt
+              ? "EXPANDING REELS · CASCADING WINS"
+              : "CLASSIC REELS · HOLD & COLLECT")}
         </span>
       </div>
-      {!egypt && (
+      {config.kind === "coins" && (
         <div className="slot-jackpots">
           {[
             ["GRAND", 2000],
@@ -143,27 +152,40 @@ export default function SlotGame({ config, Guardian }) {
           ))}
         </div>
       )}
+      {config.kind === "money" && (
+        <div className="slot-jackpots slot-feature-meters">
+          {[
+            ["PAYLINES", "10"],
+            ["VAULT", "3 symbols"],
+            ["FREE SPINS", "5"],
+            ["DEMO CAP", "2,500×"],
+          ].map(([label, value]) => (
+            <div key={label}>
+              <small>{label}</small>
+              <strong>{value}</strong>
+            </div>
+          ))}
+        </div>
+      )}
       <div className="slot-playfield">
         {Guardian && <Guardian />}
-        {egypt && (
+        {hasBonus && (
           <div className="slot-side-bonus">
-            <span>
-              AWAKEN THE
-              <br />
-              TEMPLE
-            </span>
+            <span>{egypt ? "AWAKEN THE TEMPLE" : "UNLOCK THE FEATURE"}</span>
             <button
               type="button"
               disabled={
                 locked || base * 50 > Math.min(1000, game.balance) || base < 1
               }
-              onClick={() => setConfirmation(true)}
+              onClick={() => open(bonusDialog)}
             >
-              BONUS DEMO<strong>{money(base * 50)}</strong>
+              {config.bonusLabel || "BONUS DEMO"}
+              <strong>{money(base * 50)}</strong>
               <small>50× base bet</small>
             </button>
             <span className="slot-feature-seal">
-              7×7<small>EXPANDING GRID</small>
+              {config.columns ? `${config.columns}×${config.rows}` : "7×7"}
+              <small>{egypt ? "EXPANDING GRID" : "ORIGINAL DEMO"}</small>
             </span>
           </div>
         )}
@@ -385,38 +407,35 @@ export default function SlotGame({ config, Guardian }) {
           Start {autoCount} spins
         </button>
       </dialog>
-      {confirmation && (
-        <div className="slot-bonus-confirm">
-          <section
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="slot-bonus-title"
-          >
-            <h2 id="slot-bonus-title">Bonus demo</h2>
-            <p>
-              Spend {money(base * 50)} virtual credits for five free spins on
-              the open board. Demo feature wins use your {money(base)} base bet.
-            </p>
-            <button
-              type="button"
-              className="slot-enter"
-              onClick={() => {
-                setConfirmation(false);
-                game.play(stake, { bonus: true, turbo });
-              }}
-            >
-              Start bonus demo
-            </button>
-            <button
-              type="button"
-              className="slot-text-button"
-              onClick={() => setConfirmation(false)}
-            >
-              Cancel
-            </button>
-          </section>
-        </div>
-      )}
+      <dialog
+        ref={bonusDialog}
+        className="slot-dialog slot-dialog--small slot-bonus-dialog"
+        aria-labelledby="slot-bonus-title"
+      >
+        <h2 id="slot-bonus-title">Bonus demo</h2>
+        <p>
+          Spend {money(base * 50)} virtual credits for{" "}
+          {config.bonusText || "five free spins on the open board"}. Demo
+          feature wins use your {money(base)} base bet.
+        </p>
+        <button
+          type="button"
+          className="slot-enter"
+          onClick={() => {
+            bonusDialog.current.close();
+            game.play(stake, { bonus: true, turbo });
+          }}
+        >
+          Start bonus demo
+        </button>
+        <button
+          type="button"
+          className="slot-text-button"
+          onClick={() => bonusDialog.current.close()}
+        >
+          Cancel
+        </button>
+      </dialog>
     </section>
   );
 }

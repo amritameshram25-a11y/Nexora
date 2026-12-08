@@ -1,5 +1,11 @@
 export const playableGames = [
-  { slug: "mummyland-treasures", name: "Mummyland Treasures", category: "slots" },
+  { slug: "sweet-bonanza-2500", name: "Sweet Bonanza 2500", category: "slots" },
+  { slug: "money-coming-2", name: "Money Coming 2", category: "slots" },
+  {
+    slug: "mummyland-treasures",
+    name: "Mummyland Treasures",
+    category: "slots",
+  },
   { slug: "777-coins", name: "777 Coins", category: "slots" },
   { slug: "aviator", name: "Aviator", category: "crash" },
   { slug: "speed-cash", name: "Speed & Cash", category: "crash" },

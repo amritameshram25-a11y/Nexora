@@ -6,6 +6,8 @@ import { coinPlan, egyptPlan } from "../engine/slot-engine.js";
 export function useSlotRound(config) {
   const engine = useDemoRound(config.id);
   const { active, begin, complete, setError } = engine;
+  const planner = config.plan;
+  const theme = config.kind;
   const run = useRef(null),
     timer = useRef(null),
     mounted = useRef(true);
@@ -34,8 +36,16 @@ export function useSlotRound(config) {
       total: current.factor,
       lastWin: payout || 0,
     });
-    gameSound.play(current.factor > 0 ? "slot-win" : "lose");
-  }, [complete, active]);
+    gameSound.play(
+      current.factor > 0
+        ? theme === "candy"
+          ? "candy-win"
+          : theme === "money"
+            ? "money-win"
+            : "slot-win"
+        : "lose",
+    );
+  }, [complete, active, theme]);
   const showFrame = useCallback(
     function advance() {
       const current = run.current;
@@ -55,9 +65,13 @@ export function useSlotRound(config) {
         frame.kind === "bonus"
           ? "slot-bonus"
           : frame.kind === "collect"
-            ? "slot-coin"
+            ? theme === "money"
+              ? "money-collect"
+              : "slot-coin"
             : frame.highlight.length
-              ? "slot-cascade"
+              ? theme === "candy"
+                ? "candy-pop"
+                : "slot-cascade"
               : "slot-stop",
       );
       timer.current = setTimeout(
@@ -71,7 +85,7 @@ export function useSlotRound(config) {
               : 800,
       );
     },
-    [finish],
+    [finish, theme],
   );
   const play = useCallback(
     (stake, { bonus = false, boost = false, turbo = false } = {}) => {
@@ -89,8 +103,9 @@ export function useSlotRound(config) {
       }
       const ticket = begin(Math.round(base * costFactor * 100) / 100);
       if (!ticket) return false;
-      const plan =
-        config.kind === "egypt"
+      const plan = planner
+        ? planner(randomUnit, { bonus, boost })
+        : config.kind === "egypt"
           ? egyptPlan(randomUnit, { bonus, boost })
           : coinPlan(randomUnit);
       run.current = {
@@ -100,11 +115,17 @@ export function useSlotRound(config) {
         turbo,
       };
       setView((old) => ({ ...old, phase: "spinning", total: 0 }));
-      gameSound.play("slot-spin");
+      gameSound.play(
+        theme === "candy"
+          ? "candy-spin"
+          : theme === "money"
+            ? "money-spin"
+            : "slot-spin",
+      );
       timer.current = setTimeout(showFrame, turbo ? 350 : 1000);
       return true;
     },
-    [config.kind, active, begin, setError, showFrame],
+    [config.kind, planner, theme, active, begin, setError, showFrame],
   );
   useEffect(() => {
     if (view.phase !== "result" || auto.current <= 0) return;

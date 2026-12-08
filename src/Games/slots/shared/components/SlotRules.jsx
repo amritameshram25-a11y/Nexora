@@ -1,6 +1,34 @@
 import SlotSymbol from "./SlotSymbol.jsx";
 import { COIN_PAY, EGYPT_PAY } from "../engine/slot-engine.js";
 export default function SlotRules({ config }) {
+  if (config.rules) {
+    const Symbol = config.renderSymbol || SlotSymbol;
+    return (
+      <section className="slot-rules">
+        <p>
+          Original local demo rules · Virtual credits · Maximum total return
+          2,500× base bet
+        </p>
+        <div className="slot-paytable">
+          {Object.entries(config.paytable).map(([symbol, value]) => (
+            <article key={symbol}>
+              <Symbol cell={{ symbol }} />
+              <strong>{symbol}</strong>
+              <span>
+                {value}× {config.payLabel}
+              </span>
+            </article>
+          ))}
+        </div>
+        <ul>
+          {config.rules.map((rule) => (
+            <li key={rule}>{rule}</li>
+          ))}
+        </ul>
+      </section>
+    );
+  }
+
   const egypt = config.kind === "egypt",
     pays = egypt ? EGYPT_PAY : COIN_PAY;
   return (

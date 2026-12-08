@@ -37,21 +37,18 @@ export default function MummyIntro() {
       <div
         className="mummy-intro__scene"
         role="img"
-        aria-label="Animated mummy awakening inside a glowing Egyptian sarcophagus"
+        aria-label="Large animated Egyptian mummy with drifting golden particles"
       >
         <div className="mummy-intro__halo" />
-        <div className="mummy-intro__tomb" />
         <div className="mummy-intro__figure">
           <MummyGuardian />
         </div>
-        <div className="mummy-intro__door" />
         <div className="mummy-intro__dust" aria-hidden="true">
           {Array.from({ length: 14 }, (_, i) => (
             <i key={i} style={{ "--particle": i }} />
           ))}
         </div>
         <div className="mummy-intro__mist" />
-        <div className="mummy-intro__floor" />
       </div>
       <button
         type="button"
